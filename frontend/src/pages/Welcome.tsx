@@ -38,7 +38,7 @@ export default function Welcome() {
         <ShieldCheck size={14} /> {t("space")}
       </div>
 
-      <div className="mx-auto mt-5 aspect-square w-full max-w-[17rem] overflow-hidden rounded-3xl border-4 border-white shadow-lg shadow-pink-200">
+      <div className="mx-auto mt-5 aspect-square w-full max-w-[17rem] overflow-hidden rounded-3xl border-4 border-white shadow-lg shadow-pink-200 lg:hidden">
         <img src="/images/1.png" alt="RoseCheck" className="h-full w-full object-cover" />
       </div>
 

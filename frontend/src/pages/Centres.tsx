@@ -1,13 +1,15 @@
 import { useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   Heart, Search, Navigation, List, Map as MapIcon, BriefcaseMedical, Maximize,
-  Clock, MapPin, Calendar, Phone, CornerUpRight, Bus, CalendarDays, ShieldCheck,
+  Clock, MapPin, Calendar, Phone, CornerUpRight, ShieldCheck, CalendarPlus, ChevronDown,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import BottomNav from "@/components/BottomNav";
 import HelpCard from "@/components/HelpCard";
+import MobileUnitsCard from "@/components/MobileUnitsCard";
 import CentresMap from "@/components/CentresMap";
 import { api } from "@/lib/api";
 
@@ -47,6 +49,8 @@ export default function Centres() {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("all");
   const [showMap, setShowMap] = useState(false);
+  const navigate = useNavigate();
+  const [bookingFor, setBookingFor] = useState<string | null>(null);
   const [position, setPosition] = useState<[number, number] | null>(null);
   const [locating, setLocating] = useState(false);
   const [geoError, setGeoError] = useState("");
@@ -240,9 +244,44 @@ export default function Centres() {
                     </p>
                   )}
 
-                  <Button className="mt-4 h-12 w-full rounded-2xl bg-gradient-to-r from-pink-500 to-pink-600">
+                  <Button
+                    onClick={() => setBookingFor((id) => (id === c.id ? null : c.id))}
+                    aria-expanded={bookingFor === c.id}
+                    className="mt-4 h-12 w-full rounded-2xl bg-gradient-to-r from-pink-500 to-pink-600"
+                  >
                     <Calendar className="me-2" size={16} /> {t("centres.book")}
+                    <ChevronDown size={16} className={`ms-1 ${bookingFor === c.id ? "rotate-180" : ""}`} />
                   </Button>
+
+                  {/* Pas de réservation en ligne : on explique comment faire, en deux étapes. */}
+                  {bookingFor === c.id && (
+                    <div className="mt-2 rounded-2xl border border-pink-100 bg-pink-50/60 p-4 text-sm">
+                      <p className="text-gray-700">{t("centres.bookHow")}</p>
+                      <ol className="mt-3 space-y-2">
+                        <li className="flex items-center gap-3">
+                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-pink-600 text-xs font-bold text-white">1</span>
+                          {c.phone ? (
+                            <a href={`tel:${c.phone}`} className="font-semibold text-pink-700 underline">
+                              {t("centres.bookCall")} <bdi>{c.phone}</bdi>
+                            </a>
+                          ) : (
+                            <span className="text-gray-700">{t("centres.bookNoPhone")}</span>
+                          )}
+                        </li>
+                        <li className="flex items-center gap-3">
+                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-pink-600 text-xs font-bold text-white">2</span>
+                          <button
+                            onClick={() =>
+                              navigate(`/rappels?centre=${encodeURIComponent(`${c.name}, ${c.city}`)}`)
+                            }
+                            className="flex items-center gap-1 text-start font-semibold text-pink-700 underline"
+                          >
+                            <CalendarPlus size={14} className="shrink-0" /> {t("centres.bookSave")}
+                          </button>
+                        </li>
+                      </ol>
+                    </div>
+                  )}
 
                   <div className="mt-2 grid grid-cols-2 gap-2">
                     {c.phone && (
@@ -250,7 +289,7 @@ export default function Centres() {
                         href={`tel:${c.phone}`}
                         className="flex h-11 items-center justify-center gap-2 rounded-2xl bg-emerald-50 text-sm font-semibold text-emerald-700"
                       >
-                        <Phone size={16} /> Appeler
+                        <Phone size={16} /> {t("centres.call")}
                       </a>
                     )}
                     <a
@@ -259,7 +298,7 @@ export default function Centres() {
                       rel="noreferrer"
                       className="flex h-11 items-center justify-center gap-2 rounded-2xl border border-pink-200 text-sm font-semibold text-pink-600"
                     >
-                      <CornerUpRight className="rtl:-scale-x-100" size={16} /> Itinéraire
+                      <CornerUpRight className="rtl:-scale-x-100" size={16} /> {t("centres.directions")}
                     </a>
                   </div>
                 </div>
@@ -274,25 +313,8 @@ export default function Centres() {
           <p className="mt-4 text-center text-sm text-gray-500">{t("centres.empty")}</p>
         )}
 
-        <div className="lg:mt-5 lg:grid lg:grid-cols-2 lg:gap-5">
-          <section className="mt-5 rounded-3xl border border-emerald-200 bg-emerald-50 p-4 lg:mt-0">
-            <div className="flex gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-emerald-600">
-                <Bus size={20} />
-              </div>
-              <div>
-                <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-emerald-700">
-                  <span className="rounded-full bg-white px-2.5 py-1">{t("centres.noAppt")}</span>
-                  {t("centres.campaign")}
-                </div>
-                <h3 className="mt-1 font-bold">{t("centres.unit")}</h3>
-                <p className="text-sm text-gray-600">{t("centres.unitText")}</p>
-              </div>
-            </div>
-            <button className="mt-3 flex w-full items-center justify-center gap-2 rounded-full border border-emerald-500 bg-white py-2.5 text-sm font-semibold text-emerald-700">
-              <CalendarDays size={16} /> {t("centres.calendar")}
-            </button>
-          </section>
+        <div className="lg:mt-5 lg:grid lg:grid-cols-2 lg:items-start lg:gap-5">
+          <MobileUnitsCard />
 
           <div className="lg:[&>section]:mt-0">
             <HelpCard />

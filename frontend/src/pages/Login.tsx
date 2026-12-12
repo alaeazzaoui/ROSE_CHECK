@@ -72,12 +72,12 @@ export default function Login() {
           <ShieldCheck size={14} /> {t("login.badge")}
         </div>
 
-        <div className="relative mt-6 h-96 overflow-hidden rounded-3xl">
+        <div className="relative mt-6 h-96 overflow-hidden rounded-3xl lg:hidden">
           <img src="/images/3.png" alt="" className="h-full w-full object-cover object-center" />
           <div className="absolute inset-x-0 bottom-0 h-25 bg-gradient-to-b from-transparent to-white" />
         </div>
 
-        <section className="relative -mt-10 rounded-3xl border border-pink-200 bg-white p-6 shadow-sm">
+        <section className="relative -mt-10 lg:mt-6 rounded-3xl border border-pink-200 bg-white p-6 shadow-sm">
           <h1 className="text-center text-2xl font-bold">
             {t("login.title1")} <span className="text-pink-500">{t("login.title2")}</span>{" "}
             {t("login.title3")}

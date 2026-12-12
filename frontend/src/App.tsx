@@ -1,6 +1,7 @@
 import { Routes, Route, Outlet } from "react-router-dom";
 import ScrollToTop from "./components/ScrollToTop";
 import RequireAuth from "./components/RequireAuth";
+import PublicLayout from "./components/PublicLayout";
 
 import Welcome from "@/pages/Welcome";
 import Auth from "@/pages/Auth";
@@ -13,12 +14,6 @@ import Profile from "@/pages/Profile";
 import Chat from "@/pages/Chat";
 import Reminders from "@/pages/Reminders";
 import Journal from "@/pages/Journal";
-
-const PublicLayout = () => (
-  <div className="mx-auto min-h-screen max-w-md lg:max-w-lg">
-    <Outlet />
-  </div>
-);
 
 const AppLayout = () => (
   <div className="min-h-screen lg:ps-60">

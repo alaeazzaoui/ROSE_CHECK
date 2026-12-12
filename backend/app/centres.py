@@ -15,3 +15,15 @@ def list_centres(db=Depends(get_db)):
            WHERE is_active
            ORDER BY city, name"""
     ).fetchall()
+
+
+@router.get("/mobile-units")
+def list_mobile_units(db=Depends(get_db)):
+    """Passages des unités mobiles en cours ou à venir, du plus proche au plus lointain."""
+    return db.execute(
+        """SELECT id, city, place, start_date, end_date, opening_hours, campaign, walk_in, is_demo,
+                  latitude::float AS latitude, longitude::float AS longitude
+           FROM app.mobile_units
+           WHERE is_active AND end_date >= CURRENT_DATE
+           ORDER BY start_date, city"""
+    ).fetchall()

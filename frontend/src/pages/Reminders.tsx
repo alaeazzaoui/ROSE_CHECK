@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   ArrowRight, Bell, CalendarDays, CalendarPlus, Check, Heart, Mail, RotateCcw, Trash2,
@@ -36,7 +36,10 @@ export default function Reminders() {
 
   const [kind, setKind] = useState<Kind>("mammography");
   const [dueDate, setDueDate] = useState("");
-  const [note, setNote] = useState("");
+  const [params] = useSearchParams();
+  const fromCentre = params.get("centre")?.slice(0, 200) ?? "";
+  const [note, setNote] = useState(fromCentre);
+  const formRef = useRef<HTMLDivElement>(null);
   const [adding, setAdding] = useState(false);
 
   const load = useCallback(() => {
@@ -48,6 +51,11 @@ export default function Reminders() {
   useEffect(() => {
     load();
   }, [load]);
+
+  // Arrivée depuis « Prendre rendez-vous » d'un centre : on amène directement au formulaire.
+  useEffect(() => {
+    if (data && fromCentre) formRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [data, fromCentre]);
 
   const savePrefs = async (prefs: RemindersOverview["prefs"]) => {
     setError("");
@@ -255,7 +263,10 @@ export default function Reminders() {
               <ul className="mt-3 space-y-2">{upcoming.map(appointmentRow)}</ul>
             )}
 
-            <div className="mt-5 rounded-2xl bg-pink-50 p-4">
+            <div
+              ref={formRef}
+              className={`mt-5 rounded-2xl bg-pink-50 p-4 ${fromCentre ? "ring-2 ring-pink-400" : ""}`}
+            >
               <p className="flex items-center gap-2 text-sm font-semibold">
                 <CalendarPlus size={16} className="text-pink-600" /> {t("reminders.addTitle")}
               </p>

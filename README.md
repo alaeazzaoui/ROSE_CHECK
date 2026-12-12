@@ -32,7 +32,7 @@ RoseCheck guide pas à pas l'auto-palpation, rappelle le rituel mensuel et les r
 | Accueil `/` | public | Présentation, consentements (données, rappels facultatifs, avertissement médical) |
 | Inscription / connexion | public | Compte vérifié par e-mail, mot de passe oublié, « rester connectée » |
 | Auto-palpation `/depistage` | public | Rituel guidé en 4 étapes avec lecture vocale, bilan des signes remarqués (enregistré si connectée) |
-| Centres `/centres` | public | Carte et liste des centres de dépistage, numéro gratuit 0800 00 24 24 |
+| Centres `/centres` | public | Carte et liste des centres de dépistage, calendrier des unités mobiles de mammographie, numéro gratuit 0800 00 24 24 |
 | Tableau de bord `/tableau-de-bord` | compte | Prochain rituel, rituels de l'année, dernière mammographie |
 | Assistant `/chat` | compte | Questions-réponses sourcées, après consentement explicite |
 | Rappels `/rappels` | compte | Jour du rituel mensuel, rendez-vous (mammographie, échographie, consultation), e-mails discrets |
@@ -116,7 +116,7 @@ Le corpus vient de 6 documents : Institut National d'Oncologie (Rabat), ESMO, AS
 │   ├── db/
 │   │   ├── schema.sql          schéma complet (base neuve)
 │   │   ├── seed.sql            centres de démonstration
-│   │   └── migrations/         mises à jour d'une base existante
+│   │   └── migrations/         mises à jour d'une base existante (001, 002, 003…)
 │   ├── import_corpus.py        charge corpus_index.json dans rag.*
 │   ├── seed_predefined.py      réponses prédéfinies (brouillon)
 │   ├── validate_predefined.py  validation des réponses prédéfinies
@@ -228,7 +228,7 @@ python seed_predefined.py         # réponses prédéfinies (urgence, signes d'a
 python validate_predefined.py     # les marque comme validées (seules celles-ci sont utilisées)
 ```
 
-Centres de démonstration (adresses fictives) :
+Centres et passages d'unités mobiles de démonstration (adresses fictives, marqués « démo ») :
 
 ```bash
 docker compose exec -T db psql -U rosecheck -d rosecheck < backend/db/seed.sql
@@ -239,7 +239,10 @@ docker compose exec -T db psql -U rosecheck -d rosecheck < backend/db/seed.sql
 ```bash
 docker compose exec -T db psql -U rosecheck -d rosecheck < backend/db/migrations/001_reminders.sql
 docker compose exec -T db psql -U rosecheck -d rosecheck < backend/db/migrations/002_journal.sql
+docker compose exec -T db psql -U rosecheck -d rosecheck < backend/db/migrations/003_mobile_units.sql
 ```
+
+**Unités mobiles :** les passages se gèrent directement dans la table `app.mobile_units` (ville, lieu, dates, horaires, campagne). Seuls les passages en cours ou à venir s'affichent. Mettez `is_demo = false` pour les vrais passages, et `is_active = false` pour masquer un passage annulé.
 
 ## Rappels par e-mail
 
@@ -291,6 +294,7 @@ Toutes les routes sont préfixées par `/api`. 🔒 = jeton requis (`Authorizati
 | GET | `/journal` 🔒 | frise chronologique |
 | POST | `/journal/notes`, `/journal/notes/{id}/update`, `/journal/notes/{id}/delete` 🔒 | notes |
 | GET | `/centres` | centres de dépistage |
+| GET | `/centres/mobile-units` | passages en cours et à venir des unités mobiles |
 | GET / POST | `/chat/consent` 🔒 | consentement à l'assistant |
 | POST | `/chat/message`, `/chat/feedback` 🔒 | question, avis sur une réponse |
 | GET | `/health` | état de l'API et de la base |
@@ -312,7 +316,7 @@ Le projet vise la conformité avec la **loi marocaine 09-08** (CNDP) sur les don
 
 ## Limites connues
 
-- Les centres fournis sont des **données de démonstration** (adresses fictives).
+- Les centres et les passages d'unités mobiles fournis sont des **données de démonstration** (adresses fictives).
 - Les réponses prédéfinies et le corpus sont validés par l'autrice du projet, pas encore par un comité médical.
 - Pas de rafraîchissement de session : il faut se reconnecter au bout de 2 h.
 - Les rappels par e-mail dépendent d'une tâche planifiée externe (`send_reminders.py`).

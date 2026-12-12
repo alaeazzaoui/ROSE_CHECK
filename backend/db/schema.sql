@@ -152,6 +152,26 @@ CREATE INDEX centers_city_idx ON app.centers (city) WHERE is_active;
 CREATE TRIGGER centers_updated BEFORE UPDATE ON app.centers
   FOR EACH ROW EXECUTE FUNCTION app.set_updated_at();
 
+CREATE TABLE app.mobile_units (
+  id             uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  city           text        NOT NULL,
+  place          text        NOT NULL,
+  start_date     date        NOT NULL,
+  end_date       date        NOT NULL,
+  opening_hours  text,
+  campaign       text,
+  walk_in        boolean     NOT NULL DEFAULT true,
+  latitude       numeric(9, 6),
+  longitude      numeric(9, 6),
+  is_demo        boolean     NOT NULL DEFAULT false,
+  is_active      boolean     NOT NULL DEFAULT true,
+  updated_at     timestamptz NOT NULL DEFAULT now(),
+  CHECK (end_date >= start_date)
+);
+CREATE INDEX mobile_units_dates_idx ON app.mobile_units (end_date, start_date) WHERE is_active;
+CREATE TRIGGER mobile_units_updated BEFORE UPDATE ON app.mobile_units
+  FOR EACH ROW EXECUTE FUNCTION app.set_updated_at();
+
 CREATE TABLE app.content_items (
   id                 uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   slug               text        NOT NULL UNIQUE,

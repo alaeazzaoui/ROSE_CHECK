@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   ShieldCheck, Mail, Lock, Eye, EyeOff, CheckCircle2, ArrowRight,
-  MessageSquare, Fingerprint, MailCheck,
+  MailCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
@@ -77,7 +77,7 @@ export default function Auth() {
         <LanguageSwitcher />
       </header>
 
-      <div className="relative mt-6 h-86 overflow-hidden rounded-3xl">
+      <div className="relative mt-6 h-86 overflow-hidden rounded-3xl lg:hidden">
         <img src="/images/4.png" alt="" className="h-full w-full object-cover object-center" />
         <div className="absolute inset-x-0 bottom-0 h-25 bg-gradient-to-b from-transparent to-white" />
       </div>
@@ -175,20 +175,6 @@ export default function Auth() {
           <ArrowRight className="ms-2 rtl:rotate-180" size={18} />
         </Button>
 
-        <div className="mt-3 grid grid-cols-2 gap-3">
-          {[
-            { icon: MessageSquare, label: "auth.sms" },
-            { icon: Fingerprint, label: "auth.quick" },
-          ].map(({ icon: Icon, label }) => (
-            <button
-              key={label}
-              className="flex h-16 items-center gap-2 rounded-2xl border border-pink-100 px-3 text-start text-sm text-gray-700"
-            >
-              <Icon size={20} className="shrink-0 text-pink-500" />
-              {t(label)}
-            </button>
-          ))}
-        </div>
       </section>
 
       {sent && (
