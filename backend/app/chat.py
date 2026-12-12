@@ -1,4 +1,5 @@
 import time
+from typing import Annotated
 
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field
@@ -14,6 +15,8 @@ router = APIRouter(prefix="/api/chat", tags=["chat"])
 
 class ChatIn(BaseModel):
     message: str = Field(min_length=1, max_length=4000)
+    # Questions précédentes de la conversation, envoyées par le navigateur (jamais stockées).
+    history: list[Annotated[str, Field(max_length=4000)]] = Field(default_factory=list, max_length=10)
 
 
 @router.post("/message")
@@ -32,7 +35,7 @@ def message(data: ChatIn, user_id: str = Depends(current_user_id), db=Depends(ge
     if not text:
         raise api_error(400, "empty_message", "Message vide")
 
-    res = run(db, text)
+    res = run(db, text, data.history)
 
     # Seules des métadonnées sont stockées : jamais le texte du message ni la réponse.
     row = db.execute(

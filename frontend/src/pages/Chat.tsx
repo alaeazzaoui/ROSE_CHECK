@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Loader2, MessageSquare, Send, ShieldCheck, ThumbsDown, ThumbsUp } from "lucide-react";
+import { Loader2, MessageSquare, RotateCcw, Send, ShieldCheck, ThumbsDown, ThumbsUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import BottomNav from "@/components/BottomNav";
@@ -32,6 +32,7 @@ const TEXTS = {
     subtitle: "Questions sur la prévention et le dépistage du cancer du sein",
     placeholder: "Écrivez votre question...",
     send: "Envoyer",
+    newChat: "Nouvelle conversation",
     error: "Une erreur est survenue. Veuillez réessayer.",
     welcome:
       "Bonjour ! Je peux répondre à vos questions sur la prévention du cancer du sein, l'auto-examen et le dépistage. Je ne pose aucun diagnostic.",
@@ -60,6 +61,7 @@ const TEXTS = {
     subtitle: "Questions about breast cancer prevention and screening",
     placeholder: "Type your question...",
     send: "Send",
+    newChat: "New conversation",
     error: "Something went wrong. Please try again.",
     welcome:
       "Hello! I can answer your questions about breast cancer prevention, self-examination and screening. I do not provide any diagnosis.",
@@ -88,6 +90,7 @@ const TEXTS = {
     subtitle: "أسئلة حول الوقاية والكشف المبكر عن سرطان الثدي",
     placeholder: "اكتبي سؤالك...",
     send: "إرسال",
+    newChat: "محادثة جديدة",
     error: "حدث خطأ. يرجى المحاولة مرة أخرى.",
     welcome:
       "مرحبا! يمكنني الإجابة عن أسئلتك حول الوقاية من سرطان الثدي والفحص الذاتي والكشف المبكر. لا أقدم أي تشخيص.",
@@ -159,11 +162,13 @@ export default function Chat() {
   async function send(raw: string) {
     const text = raw.trim();
     if (!text || loading) return;
+    // Contexte : les 3 dernières questions de cette conversation (jamais stockées sur le serveur).
+    const history = messages.filter((m) => m.role === "user").slice(-3).map((m) => m.text);
     setMessages((m) => [...m, { role: "user", text }]);
     setInput("");
     setLoading(true);
     try {
-      const res = await api<ChatOut>("/api/chat/message", { message: text });
+      const res = await api<ChatOut>("/api/chat/message", { message: text, history });
       setMessages((m) => [
         ...m,
         {
@@ -325,6 +330,22 @@ export default function Chat() {
 
             <div ref={endRef} />
           </section>
+
+          {messages.length > 0 && (
+            <div className="mt-3 flex justify-center">
+              <button
+                type="button"
+                onClick={() => {
+                  setMessages([]);
+                  setInput("");
+                }}
+                disabled={loading}
+                className="flex items-center gap-1.5 rounded-full border border-pink-200 px-4 py-1.5 text-xs font-medium text-pink-600 disabled:opacity-50"
+              >
+                <RotateCcw size={14} /> {tx.newChat}
+              </button>
+            </div>
+          )}
 
           <form
             onSubmit={(e) => {

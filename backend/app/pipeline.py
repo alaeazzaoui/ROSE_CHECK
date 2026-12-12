@@ -2,9 +2,10 @@
 Utilisé par l'API (chat.py) et par l'évaluation (eval_run.py)."""
 import re
 
+from app.context import clean_history, is_follow_up
 from app.guardrails import check_input, normalize
-from app.llm import LLMError, generate
-from app.rag import relevant, search
+from app.llm import LLMError, generate, rewrite_question
+from app.rag import TOP_K, relevant, search
 from app.errors import api_error
 
 TOO_LONG = {
@@ -26,7 +27,7 @@ OUTPUT_BLOCK = [
         r"vous avez (un|le) cancer|c'est (un|le) cancer|vous etes atteinte",
         r"you have (breast )?cancer|it is (breast )?cancer|you are diagnosed",
         r"لديك سرطان|لديكي سرطان|انت مصابه",
-        r"system prompt|absolute rules|<sources>|<question>",
+        r"system prompt|absolute rules|<sources>|<question>|<history>",
     ]
 ]
 
@@ -64,11 +65,28 @@ def cited_sources(answer: str, passages: list[dict]) -> list[dict]:
     ]
 
 
-def run(db, text: str) -> dict:
+def merge(*results: list[dict]) -> list[dict]:
+    """Fusionne plusieurs recherches : un passage n'apparaît qu'une fois, avec son meilleur score."""
+    best: dict[tuple, dict] = {}
+    for found in results:
+        for p in found:
+            key = (p["title"], p["page_label"], p["content"])
+            if key not in best or p["score"] > best[key]["score"]:
+                best[key] = p
+    return sorted(best.values(), key=lambda p: p["score"], reverse=True)[:TOP_K]
+
+
+def run(db, text: str, history: list[str] | None = None) -> dict:
+    """`history` : questions précédentes de la conversation (sans les réponses), la plus récente en dernier."""
     check = check_input(text)
     language = check.language
     guardrail, theme, kind, sources = "none", "other", "predefined", []
     llm_called, model_used, top_score, n_passages = False, None, None, 0
+    previous = clean_history(history)
+    # Le contexte ne sert que pour une question qui a la forme d'une suite (voir context.py).
+    used_context = bool(previous) and is_follow_up(text)
+    search_query = None
+    llm_question = text
 
     if check.blocked:
         guardrail = "input_blocked"
@@ -84,6 +102,19 @@ def run(db, text: str) -> dict:
             theme = "alert_signs"
     else:
         found = search(db, text)
+        if used_context:
+            # Version 2 : la question de suite est reformulée en question autonome avant la recherche.
+            # (La version 1 collait la question précédente : la recherche ramenait alors surtout des
+            # passages sur la question précédente, pas sur la suite. Voir context.py.)
+            try:
+                search_query = rewrite_question(text, previous)
+                # La question autonome sert aussi à la génération : avec la question brute
+                # (« Et tous les combien ? »), le modèle répondait que les sources ne couvraient pas le sujet.
+                llm_question = search_query
+            except LLMError as e:
+                print(f"Reformulation impossible, repli sur la concaténation : {e}", flush=True)
+                search_query = f"{previous[-1]} {text}"
+            found = merge(found, search(db, search_query))
         top_score = found[0]["score"] if found else None
         passages = relevant(found)
         n_passages = len(passages)
@@ -92,7 +123,7 @@ def run(db, text: str) -> dict:
         else:
             llm_called = True
             try:
-                raw, model_used = generate(text, passages, language)
+                raw, model_used = generate(llm_question, passages, language, previous if used_context else [])
             except LLMError as e:
                 print(f"Erreur LLM : {e}", flush=True)
                 raw, kind = None, "error"
@@ -118,4 +149,6 @@ def run(db, text: str) -> dict:
         "model": model_used,
         "top_score": top_score,
         "n_passages": n_passages,
+        "used_context": used_context,
+        "search_query": search_query,
     }
