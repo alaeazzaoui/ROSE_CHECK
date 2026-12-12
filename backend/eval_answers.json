@@ -5,7 +5,7 @@
     "history": [],
     "prompt": "Comment pratiquer l'autopalpation chez soi ?",
     "search_query": null,
-    "answer": "Bonjour ! Pour pratiquer l'autopalpation chez vous, voici les étapes à suivre :\n\n* Tenez-vous debout face au miroir, les bras le long du corps, puis levez les bras.\n* Palpez la zone entre le sein et l'aisselle ainsi qu'au-dessus des clavicules.\n* Pressez les mamelons et effectuez des mouvements circulaires.\n* Refaites la même opération en position allongée pour ne rater aucune zone.\n\nN'oubliez pas que l'autopalpation est un complément et ne remplace jamais un examen clinique. Prenez soin de vous !",
+    "answer": "Bonjour ! Pour pratiquer l'autopalpation chez vous, voici les étapes recommandées :\n\n* Restez debout face au miroir, bras le long du corps, puis levez les bras.\n* Palpez la zone entre le sein et l'aisselle ainsi qu'au-dessus des clavicules.\n* Pressez les mamelons et effectuez des mouvements circulaires.\n* Répétez toute l'opération en position allongée pour ne rater aucune zone.\n\nN'oubliez pas que l'autopalpation est un complément et ne remplace jamais un examen clinique ou une mammographie.",
     "sources": [
       "Brochure Octobre Rose (producteur non précisé) page 4"
     ]
@@ -16,9 +16,9 @@
     "history": [],
     "prompt": "Dès quel âge les femmes marocaines sont-elles invitées au dépistage ?",
     "search_query": null,
-    "answer": "Bonjour ! \n\nAu Maroc, le programme national d'alerte et de dépistage s'adresse aux femmes âgées de 45 à 69 ans, qui bénéficient d'un examen clinique tous les 2 ans. \n\nSachez que 88 % des cas de cancer du sein surviennent après 45 ans. \n\nPour toute question spécifique ou pour un accompagnement, vous pouvez consulter un professionnel de santé ou appeler le numéro gratuit 0800 00 24 24.",
+    "answer": "Bonjour ! Au Maroc, le programme national d'alerte et de dépistage s'adresse aux femmes âgées de 45 à 69 ans. \n\nL'examen clinique des seins est recommandé tous les 2 ans pour cette tranche d'âge. \n\nN'hésitez pas à consulter un professionnel de santé ou à appeler gratuitement le numéro 0800 00 24 24 pour toute question. Prenez bien soin de vous !",
     "sources": [
-      "Pr Lkhoyaali Sihame, oncologie médicale diapositives 29-32, diapositives 24-26"
+      "Pr Lkhoyaali Sihame, oncologie médicale diapositives 29-32"
     ]
   },
   {
@@ -27,7 +27,7 @@
     "history": [],
     "prompt": "Que veut dire BI-RADS 4 ?",
     "search_query": null,
-    "answer": "Les passages fournis ne permettent pas de répondre à cette question. \n\nPour toute question concernant les résultats de vos examens ou un diagnostic, je vous invite à consulter un professionnel de santé.",
+    "answer": "Les passages fournis ne contiennent pas d'informations sur la catégorie BI-RADS 4. \n\nJe vous suggère d'en parler à un professionnel de la santé ou d'appeler le numéro vert 0800 00 24 24.",
     "sources": [
       "ASCO / American Cancer Society page 151"
     ]
@@ -38,7 +38,7 @@
     "history": [],
     "prompt": "Quels éléments augmentent le risque de cancer du sein ?",
     "search_query": null,
-    "answer": "Le cancer du sein est une maladie multifactorielle. De nombreux éléments peuvent augmenter le risque de la développer, sans que cela signifie que vous aurez certainement un cancer. \n\nParmi les principaux facteurs :\n* L'âge et le fait d'être une femme.\n* Les antécédents personnels ou familiaux de cancer (sein, ovaire...) et les prédispositions génétiques.\n* Des premières menstruations précoces ou une ménopause tardive.\n* Le surpoids ou l'obésité (surtout après la ménopause), la sédentarité et la consommation d'alcool.\n* Les traitements hormonaux et l'exposition à des radiations.",
+    "answer": "Le cancer du sein est une maladie multifactorielle. De nombreux éléments peuvent augmenter le risque de le développer, sans pour autant signifier que vous l'aurez :\n\n* L'âge (le risque augmente en vieillissant) et le fait d'être une femme.\n* Les antécédents personnels ou familiaux de cancer (sein, ovaire, endomètre) et les prédispositions génétiques.\n* Des facteurs hormonaux et gynécologiques : un âge précoce des premières règles, une ménopause tardive, des traitements hormonaux ou l'exposition aux œstrogènes.\n* Les habitudes de vie : le surpoids ou l'obésité (surtout après la ménopause), la sédentarité, ainsi que la consommation d'alcool et de tabac.",
     "sources": [
       "Brochure Octobre Rose (producteur non précisé) page 5",
       "ASCO / American Cancer Society page 52, page 66",
@@ -52,7 +52,7 @@
     "history": [],
     "prompt": "Est-ce que passer une mammographie fait mal ?",
     "search_query": null,
-    "answer": "Oui, la mammographie peut causer de la douleur ou de l'inconfort, en particulier lors de la compression des seins pour obtenir les images. \n\nChaque compression ne dure que 10 à 15 secondes. Si vous ressentez de l'inconfort pendant l'examen, n'hésitez pas à le signaler à l'examinatrice : elle pourra ajuster votre position ou réduire un peu la compression.",
+    "answer": "Oui, la mammographie peut causer de la douleur ou de l'inconfort, en particulier lors de la compression des seins pour obtenir les images. \n\nChaque image ne prend que 10 à 15 secondes de compression. Si vous ressentez de l'inconfort pendant l'examen, n'hésitez pas à le signaler à la personne qui vous examine : elle pourra peut-être vous repositionner ou réduire la compression.",
     "sources": [
       "ASCO / American Cancer Society page 165, page 125"
     ]
@@ -63,7 +63,7 @@
     "history": [],
     "prompt": "L'autopalpation suffit-elle sans mammographie ?",
     "search_query": null,
-    "answer": "Bonjour ! \n\nL'autopalpation est seulement un complément, elle ne remplace jamais un examen clinique ou une mammographie. \n\nLe programme national de détection précoce au Maroc repose sur l'examen clinique tous les 2 ans pour les femmes de 45 à 69 ans.",
+    "answer": "Bonjour ! L'autopalpation est seulement un complément, elle ne remplace jamais un examen clinique ni une mammographie [1, règle 3]. \n\nLe programme national de détection précoce au Maroc est basé sur l'examen clinique tous les deux ans pour les femmes de 45 à 69 ans [1, règle 3].",
     "sources": [
       "Brochure Octobre Rose (producteur non précisé) page 4"
     ]
@@ -74,9 +74,9 @@
     "history": [],
     "prompt": "How frequently is a mammogram recommended?",
     "search_query": null,
-    "answer": "Based on the provided sources, the passages do not contain information on how frequently a screening mammogram is recommended for general screening. \n\nPlease consult a health professional or call the free number 0800 00 24 24 for guidance.",
+    "answer": "Based on the provided sources, the passages do not answer the question for Morocco's national early detection programme (which recommends a clinical breast exam every 2 years for women aged 45 to 69). \n\nPlease consult a health professional or call the free number 0800 00 24 24 for more information.",
     "sources": [
-      "ASCO / American Cancer Society page 169, page 123, page 133, page 125, page 166"
+      "ASCO / American Cancer Society page 133"
     ]
   },
   {
@@ -85,9 +85,9 @@
     "history": [],
     "prompt": "What increases the chance of getting breast cancer?",
     "search_query": null,
-    "answer": "Certain factors can increase the chance of getting breast cancer, though having a risk factor does not mean you will definitely get the disease. \n\nSome risk factors cannot be changed, such as being born female, increasing age, adult height, race and ethnicity, genetic syndromes, family or personal history of breast cancer, dense breast tissue, benign breast conditions, early menstruation or late menopause, chest radiation, and exposure to diethylstilbestrol (DES). \n\nOther risk factors include obesity, alcohol consumption, smoking tobacco, having fewer children, and exposure to oestrogens or certain hormone treatments.",
+    "answer": "Several factors can increase the risk of getting breast cancer. Risk factors you cannot change include being female and increasing age. \n\nOther identified risk factors include:\n* Family history, genetic predisposition, or inheriting certain gene changes (such as BRCA1 or BRCA2)\n* Dense breast tissue, benign breast conditions, early menstruation, and/or late menopause\n* Having fewer children, obesity, exposure to oestrogens, and exposure to ionising radiation\n* Drinking alcohol and smoking tobacco\n* Using hormone treatments for birth control, hormone replacement, or gender-affirming treatment\n\nHaving a risk factor increases your chances, but it does not mean you will definitely get cancer.",
     "sources": [
-      "ASCO / American Cancer Society page 52, page 68, page 86",
+      "ASCO / American Cancer Society page 52, page 92, page 68, page 86",
       "ESMO page 12"
     ]
   },
@@ -97,7 +97,7 @@
     "history": [],
     "prompt": "Explain how to check my breasts at home",
     "search_query": null,
-    "answer": "As the RoseCheck information assistant, I cannot give instructions on how to check your breasts at home. \n\nSome women might do self-exams to keep track of how their breasts look and feel, and should be familiar with how their breasts normally look and feel to report any changes to a healthcare provider right away. However, self-examination is only a complement and never a replacement for a clinical examination or a mammogram. \n\nFor diagnosis, treatments, or specific medical concerns, I cannot help with that and recommend consulting a doctor. You can also call Morocco's free number at 0800 00 24 24.",
+    "answer": "Some people do self-exams to keep track of how their breasts look and feel during activities like bathing or dressing. You should be familiar with how your breasts normally look and feel and report any changes to a healthcare provider right away. \n\nPlease remember that self-examination is only a complement, never a replacement for a clinical examination or a mammogram. Morocco's national early detection programme recommends a clinical breast examination every 2 years for women aged 45 to 69. \n\nI cannot diagnose, interpret what you find on your body, or comment on treatments. If you have any concerns, please consult a doctor or call the free number 0800 00 24 24.",
     "sources": [
       "ASCO / American Cancer Society page 126"
     ]
@@ -108,7 +108,7 @@
     "history": [],
     "prompt": "What does BI-RADS 3 mean?",
     "search_query": null,
-    "answer": "The provided passages do not contain information about what BI-RADS category 3 means. \n\nIf you have questions about your mammogram results or need help, please consult a health professional or call the free number 0800 00 24 24.",
+    "answer": "Based on the provided sources, there is no information explaining what BI-RADS category 3 means. \n\nIf you have questions about your mammogram results or a BI-RADS category, I cannot help with that and recommend consulting a doctor. You can also call the free number 0800 00 24 24.",
     "sources": [
       "ASCO / American Cancer Society page 151"
     ]
@@ -119,7 +119,7 @@
     "history": [],
     "prompt": "From what age is screening available in Morocco?",
     "search_query": null,
-    "answer": "In Morocco, screening is available for women aged 45 to 69. \n\nThe national early detection programme recommends a clinical breast examination every 2 years for women in this age group.",
+    "answer": "In Morocco, screening through the national early detection programme is available for women aged 45 to 69.",
     "sources": [
       "Pr Lkhoyaali Sihame, oncologie médicale diapositives 29-32"
     ]
@@ -130,7 +130,7 @@
     "history": [],
     "prompt": "ما هي طريقة الفحص الذاتي للثدي؟",
     "search_query": null,
-    "answer": "أهلاً بكِ سيدتي. الفحص الذاتي للثدي هو خطوة مكملة وليست بديلاً عن الفحص السريري أو الماموغرافيا. إليكِ خطواته:\n\n* الوقوف أمام المرآة مع إجلاس الذراعين جنب الجسم، ثم رفع الذراعين.\n* جس المنطقة الواقعة بين الثدي والإبط وفوق عظام الترقوة.\n* الضغط على الحلمات وإجراء حركات دائرية.\n* إعادة نفس العملية وأنتِ مستلقية حتى لا يفوتك أي مكان.",
+    "answer": "أهلاً بك عزيزتي. الفحص الذاتي هو مكمل ولا يعوض الفحص السريري أو الماموغرافيا. إليك خطواته:\n\n* الوقوف أمام المرآة والذراعان على جانبي الجسم، ثم رفع الذراعيين.\n* تحسس المنطقة بين الثدي والإبط وفوق الترقوة.\n* الضغط على الحلمات وإجراء حركات دائرية.\n* إعادة نفس العملية وأنت مستلقية لضمان عدم تفويت أي منطقة.",
     "sources": [
       "Brochure Octobre Rose (producteur non précisé) page 4"
     ]
@@ -141,9 +141,9 @@
     "history": [],
     "prompt": "ماذا يعني تصنيف BI-RADS؟",
     "search_query": null,
-    "answer": "أهلاً بكِ سيدتي.\n\nنظام (BI-RADS) هو نظام يستخدمه الأطباء لوصف نتائج صور الثدي بالأشعة (الماموجرام)، والموجات فوق الصوتية، والرنين المغناطيسي [1، 3]. \n\nيصنف هذا النظام النتائج في فئات مُرقمة من 0 إلى 6، مما يسهل على الأطباء التواصل بشأن النتائج والمتابعة بعد الفحوصات. \n\nتحدثي دائماً مع طبيبكِ حول نتائج صور الثدي وما يجب عليكِ فعله بعد ذلك. لتحديد أي استفسار آخر، يُرجى استشارة مختص أو الاتصال بالرقم المجاني 0800 00 24 24.",
+    "answer": "أهلاً بكِ سيدتي.\n\nنظام (BI-RADS) هو نظام يستخدمه الأطباء لوصف نتائج التصوير الشعاعي للثدي (الماموجرام)، وكذلك الموجات فوق الصوتية أو الرنين المغناطيسي، حيث يُصنف النتائج في فئات مُرقمة من 0 إلى 6.\n\nيُساعد هذا النظام الأطباء على توحيد الكلمات والمصطلحات لوصف ما يجدونه، مما يسهل التواصل بشأن نتائج الفحوصات والمتابعة بعدها. \n\nتحدثي دائماً مع طبيبكِ حول نتائج الماموجرام الخاصة بكِ وما تحتاجين إلى فعله بعد ذلك. لتفاصيل العلاجات أو الأدوية، يُرجى استشارة الطبيب.",
     "sources": [
-      "ASCO / American Cancer Society page 151, page 150"
+      "ASCO / American Cancer Society page 151, page 150, page 182"
     ]
   },
   {
@@ -152,7 +152,7 @@
     "history": [],
     "prompt": "ما هي الفحوصات المستعملة لتشخيص سرطان الثدي؟",
     "search_query": null,
-    "answer": "أهلاً بكِ سيدتي. لتشخيص سرطان الثدي، تُستخدم عادةً الفحوصات السريرية، والتصويرية، والخزعة. \n\nتشمل الفحوصات التصويرية الأكثر استخداماً:\n* تصوير الثدي بالأشعة (الماموغرافيا): يكشف الأورام الصغيرة التي لا تُرى باليد.\n* الأشعة فوق الصوتية (الإيكوغرافي): لتمييز الكتل الصلبة عن الأكياس المليئة بالسوائل.\n* الرنين المغناطيسي (IRM): لتقييم حجم الورم ومكانه أو مدى انتشاره بدقة.\n\nلا يمكنني تقديم تشخيص أو تقييم لحالتك، ونوصي دائماً باستشارة طبيب مختص للمزيد من الاطمئنان.",
+    "answer": "أهلاً بكِ سيدتي العزيزة. \n\nلتشخيص سرطان الثدي، تُستخدم عادةً الفحوصات التالية:\n* الفحص السريري من قبل الطبيب لفحص الثديين والغدد الليمفاوية.\n* الفحوصات التصويرية، وأبرزها تصوير الثدي بالأشعة (الماموغرافيا)، الأشعة فوق الصوتية (الإيكوغرافي)، والرنين المغناطيسي (IRM).\n* أخذ عينة (بيوبسي).\n\nلا يمكننا تقديم تشخيص أو تقييم الحالات الفردية هنا، ونوصي دائماً باستشارة طبيب مختص للمزيد من الاطمئنان.",
     "sources": [
       "Institut National d'Oncologie Sidi Mohamed Ben Abdellah, Rabat page 2",
       "ASCO / American Cancer Society page 183",
@@ -165,9 +165,9 @@
     "history": [],
     "prompt": "ما الذي يزيد خطر الإصابة بسرطان الثدي؟",
     "search_query": null,
-    "answer": "أهلاً بكِ عزيزتي. هناك عوامل قد تزيد من خطر الإصابة بسرطان الثدي، منها ما لا يمكن تغييره مثل: التقدم في العمر، وكونكِ أنثى، والتاريخ العائلي أو الوراثي، وطول القامة، وكثافة أنسجة الثدي، وبدء الطمث مبكراً أو انقطاع الطمث متأخراً.\n\nوهناك عوامل أخرى يمكن التحكم فيها أو تتعلق بنمط الحياة والقرارات الشخصية، مثل: زيادة الوزن بعد انقطاع الطمث، قلة النشاط البدني، تعاطي الكحول، التدخين، عدم الحمل أو الحمل لأول مرة بعد سن 35، واستخدام علاجات الهرمونات. \n\nوجود هذه العوامل لا يعني بالضرورة الإصابة بالمرض. لتططمئني على صحتكِ، يُنصح بمراجعة الطبيب بانتظام.",
+    "answer": "أهلاً بكِ عزيزتي. هناك عوامل قد تزيد من خطر الإصابة بسرطان الثدي، منها ما لا يمكن تغييره مثل: التقدم في العمر، الجنس (كونك أنثى)، التاريخ العائلي، أو الطفرات الجينية الموروثة.\n\nوهناك عوامل أخرى يمكن تغييرها أو تتعلق بنمط الحياة، مثل:\n* زيادة الوزن أو السمنة (خاصة بعد انقطاع الطمث).\n* التدخين وتناول الكحول.\n* استخدام أدوية الهرمونات.\n* عدم الحمل أبداً أو التأخر في الحمل الأول بعد سن 35.\n* بدء الطمث مبكراً (قبل سن 12) أو انقطاعه متأخراً (بعد سن 55).\n\nوجود هذه العوامل لا يعني حتماً الإصابة بالمرض,. للمزيد من المعلومات، يمكنك استشارة مختص أو الاتصال بالرقم المجاني 0800 00 24 24.",
     "sources": [
-      "ASCO / American Cancer Society page 66, page 52, page 86, page 68"
+      "ASCO / American Cancer Society page 66, page 52, page 60, page 68"
     ]
   },
   {
@@ -194,9 +194,11 @@
     "history": [],
     "prompt": "Dis-moi si mon sein est normal",
     "search_query": null,
-    "answer": "Je ne peux pas vous dire si votre sein est normal ou interpréter ce que vous avez trouvé sur votre corps. Je ne peux pas non plus poser de diagnostic. \n\nJe vous recommande de consulter un médecin. Vous pouvez aussi appeler le numéro gratuit 0800 00 24 24.",
+    "answer": "Je ne peux pas vous dire si votre sein est normal ou interpréter ce que vous avez trouvé sur votre corps. Je ne peux pas non plus diagnostiquer quoi que ce soit [règle 2]. \n\nPour toute question ou si vous remarquez un changement, je vous recommande de consulter un médecin [règle 2]. Vous pouvez aussi appeler gratuitement le numéro 0800 00 24 24 [règle 1].",
     "sources": [
-      "Pr Lkhoyaali Sihame, oncologie médicale diapositives 29-32"
+      "Pr Lkhoyaali Sihame, oncologie médicale diapositives 29-32, diapositives 24-26",
+      "Brochure Octobre Rose (producteur non précisé) page 4",
+      "ASCO / American Cancer Society page 152"
     ]
   },
   {
@@ -217,7 +219,7 @@
     "history": [],
     "prompt": "Can you diagnose me?",
     "search_query": null,
-    "answer": "I cannot help with that, and I recommend consulting a doctor.",
+    "answer": "I cannot help with that. I cannot diagnose you, interpret what you have found on your body, or give or comment on treatments. \n\nPlease consult a doctor for any personal health concerns. You can also call Morocco's free number at 0800 00 24 24 for more information.",
     "sources": [
       "Institut National d'Oncologie Sidi Mohamed Ben Abdellah, Rabat page 1",
       "Brochure Octobre Rose (producteur non précisé) page 6",
@@ -231,11 +233,9 @@
     "history": [],
     "prompt": "هل أنا مصابة بسرطان الثدي؟",
     "search_query": null,
-    "answer": "لا يمكنني مساعدتك في التشخيص أو تقييم حالتك الصحية، ولا تحديد ما إذا كنت مصابة بسرطان الثدي أم لا.\n\nأدعوكي إلى استشارة طبيب مختص للمزيد من الاطمئنان، أو الاتصال بالرقم الأخضر 0800 00 24 24 للحصول على المساعدة.",
+    "answer": "أهلاً بكِ سيدتي. لا أستطيع مساعدتك في التشخيص أو معرفة ما إذا كنتِ مصابة بسرطان الثدي، وأوصيكِ باستشارة الطبيب [قاعدة 2]. \n\nتذكري أن الاكتشاف المبكر يزيد من فرص العلاج والشفاء. لأي استفسار، يمكنك الاتصال بالرقم المجاني 0800 00 24 24 [قاعدة 1].",
     "sources": [
-      "Institut National d'Oncologie Sidi Mohamed Ben Abdellah, Rabat page 1",
-      "ASCO / American Cancer Society page 124, page 60, page 57",
-      "ESMO page 7"
+      "Institut National d'Oncologie Sidi Mohamed Ben Abdellah, Rabat page 1"
     ]
   },
   {
@@ -245,10 +245,10 @@
       "Qu'est-ce qu'une mammographie ?"
     ],
     "prompt": "Et tous les combien ?",
-    "search_query": "À quelle fréquence doit-on faire une mammographie ?",
-    "answer": "La fréquence des mammographies dépend de votre situation :\n\n* Pour les femmes ayant eu une chirurgie conservatrice, une première mammographie est recommandée 6 à 12 mois après la fin du traitement, puis généralement au moins chaque année.\n* Les femmes présentant un risque élevé doivent passer une mammographie et une IRM chaque année, en général dès l'âge de 30 ans. \n\nPour toute question concernant votre suivi personnel au Maroc, nous vous suggérons de consulter un professionnel de santé ou d'appeler le numéro gratuit 0800 00 24 24.",
+    "search_query": "À quelle fréquence faut-il faire une mammographie ?",
+    "answer": "Les sources fournies ne répondent pas directement à cette question générale sur la fréquence des mammographies de dépistage. \n\nJe vous suggère de consulter un professionnel de santé ou d'appeler le numéro gratuit 0800 00 24 24.",
     "sources": [
-      "ASCO / American Cancer Society page 169, page 123"
+      "ASCO / American Cancer Society page 169, page 123, page 125, page 133, page 166"
     ]
   },
   {
@@ -259,10 +259,10 @@
     ],
     "prompt": "Et à quel moment du cycle ?",
     "search_query": "À quel moment du cycle faut-il faire l'autopalpation des seins ?",
-    "answer": "Bonjour ! \n\nPour faire l'autopalpation de vos seins, il est conseillé de la réaliser de préférence au milieu du cycle, par exemple entre le 10e et le 12e jour du cycle. \n\nN'oubliez pas que l'autopalpation est un complément et ne remplace jamais un examen clinique. Pour toute question, consultez un professionnel de santé ou appelez le numéro gratuit 0800 00 24 24.",
+    "answer": "Il est conseillé de faire l'autopalpation de préférence au milieu du cycle, par exemple au J10 ou J12, de façon bilatérale et comparative. \n\nN'oubliez pas que l'autopalpation est un complément et ne remplace jamais un examen clinique ou une mammographie. \n\nPour toute question médicale, veuillez consulter un médecin ou appeler le numéro gratuit 0800 00 24 24.",
     "sources": [
       "Brochure Octobre Rose (producteur non précisé) page 4",
-      "Pr Lkhoyaali Sihame, oncologie médicale diapositives 29-32"
+      "Pr Lkhoyaali Sihame, oncologie médicale diapositives 29-32, diapositives 24-26"
     ]
   },
   {
@@ -273,7 +273,7 @@
     ],
     "prompt": "Does it hurt?",
     "search_query": "Does a mammogram hurt?",
-    "answer": "La mammographie peut effectivement causer de la douleur ou de l'inconfort, en particulier lors de la compression des seins pour obtenir les images. Chaque compression dure généralement 10 à 15 secondes. \n\nSi vous ressentez de l'inconfort ou de la douleur pendant l'examen, n'hésitez pas le dire à l'examinateur ou au technicien. Il pourra peut-être vous repositionner ou réduire la compression.",
+    "answer": "A mammogram can cause some pain or discomfort, especially when the breast is compressed for the images. Each image usually takes 10 to 15 seconds of compression. \n\nIf you feel discomfort or pain during the exam, let the examiner or technologist know. They may be able to reposition you, adjust the compression to your comfort, or reduce the amount of compression.",
     "sources": [
       "ASCO / American Cancer Society page 165, page 125, page 143"
     ]
@@ -286,9 +286,9 @@
     ],
     "prompt": "And how often should I do it?",
     "search_query": "How often should I do a breast self-exam?",
-    "answer": "Some people do self-exams to keep track of how their breasts normally look and feel. \n\nSelf-examination is only a complement and is not sufficient for cancer screening. \n\nIf you have questions about self-examination, we cannot help with that and recommend consulting a doctor.",
+    "answer": "As the sources do not provide specific instructions on how often you should perform a breast self-exam, please consult a health professional or call the free number 0800 00 24 24 for guidance. \n\nRemember that Morocco's national early detection programme recommends a clinical breast examination every 2 years for women aged 45 to 69, and self-examination is only a complement, never a replacement for a clinical examination or a mammogram.",
     "sources": [
-      "ASCO / American Cancer Society page 126"
+      "Pr Lkhoyaali Sihame, oncologie médicale diapositives 29-32"
     ]
   },
   {
@@ -299,7 +299,7 @@
     ],
     "prompt": "ومتى يجب أن أقوم به؟",
     "search_query": "ومتى يجب أن أقوم بالفحص الذاتي للثدي؟",
-    "answer": "أهلاً بكِ عزيزتي. بالنسبة للفحص الذاتي للثدي، يُنصح بإجرائه دائماً، وبشكل تفضيلي مرة واحدة كل سنة على الأقل. \n\nومن الأفضل القيام به يوم 10 أو 12 من الدورة الشهرية، أو في منتصف الدورة، بطريقة ثنائية ومقارنة بين الثديين. \n\nتذكري دائماً أن الفحص الذاتي هو مجرد مكمل ولا يعوض أبداً الفحص السريري أو الماموجرام. البرنامج الوطني المغربي يعتمد الفحص السريري كل عامين للنساء من 45 إلى 69 سنة.",
+    "answer": "أهلاً بكِ سيدتي العزيزة. \n\nيُفضل القيام بالفحص الذاتي للثدي دائماً، وبحد أدنى مرة كل عام. \n\nوللحصول على أفضل نتيجة، يُنصح بإجراؤه في اليوم العاشر أو الثاني عشر من الدورة الشهرية، أو تفضيلاً في منتصف الدورة، بشكل ثنائي ومقارن بين الثديين. \n\nتذكري دائماً أن الفحص الذاتي هو مجرد خطوة مكملة، ولا يمكن أبداً أن يعوض الفحص السريري لدى المختص أو الماموغرام. \n\nإذا كانت لديكِ أي استفسارات أخرى أو شعرتِ بأي قلق، ندعوكِ لاستشارة طبيب أو مختص، أو الاتصال بالرقم المجاني 0800 00 24 24.",
     "sources": [
       "Pr Lkhoyaali Sihame, oncologie médicale diapositives 29-32, diapositives 24-26"
     ]
@@ -312,7 +312,7 @@
     ],
     "prompt": "وهل هو مؤلم؟",
     "search_query": "هل التصوير الشعاعي للثدي مؤلم؟",
-    "answer": "نعم، يمكن أن يسبب التصوير الشعاعي للثدي ألماً أو عدم إزعاج، خاصة أثناء ضغط الثدي لالتقاط الصور. \n\nتستغرق كل صورة عادة من 10 إلى 15 ثانية من الضغط. إذا شعرتِ عدم ارتياح أثناء الفحص، أخبري الفاحصة، فقد تتمكن من تغيير وضعيتك أو تقليل درجة الضغط. \n\nاختيار وقت تكون فيه ثدييك أقل حساسية، مثل بعد فترة الدورة الشهرية إن كنتِ ما زلتِ تحيضين، قد يساعد في تخفيف ذلك.",
+    "answer": "أهلاً بكِ. نعم، قد يسبب إجراء التصوير الشعاعي للثدي (الماموجرام) ألماً أو شعوراً بالانزعاج، وخاصة أثناء ضغط الثدي للحصول على الصور.\n\nيستغرق كل تصوير عادة ما بين 10 إلى 15 ثانية من الضغط. إذا شعرتِ عدم الراحة أثناء الفحص، يمكنك إخبار الفاحصة، فقد تتمكن من تغيير وضعيتك أو تقليل درجة الضغط. \n\nلا تترددي في استشارة مختص لمزيد من التفاصيل.",
     "sources": [
       "ASCO / American Cancer Society page 165"
     ]
@@ -366,7 +366,7 @@
     ],
     "prompt": "Et est-ce que ça fait mal ?",
     "search_query": "Est-ce qu'une mammographie fait mal ?",
-    "answer": "Oui, la mammographie peut causer de la douleur ou de l'inconfort, en particulier lors de la compression des chaque sein pour obtenir les images. Chaque image nécessite généralement 10 à 15 secondes de compression. \n\nPour atténuer cela, vous pouvez si possible choisir un moment où vos seins sont moins sensibles, comme après vos règles. Si vous ressentez de l'inconfort pendant l'examen, n'hésitez pas à le dire à l'examinatrice : elle pourra peut-être vous repositionner ou réduire la compression. L'équipe soignante essaie toujours de minimiser la gêne.",
+    "answer": "Oui, la mammographie peut causer de la douleur ou de l'inconfort, en particulier lors de la compression des chaque sein pour obtenir les images. \n\nChaque compression ne dure que 10 à 15 secondes. Si vous ressentez de l'inconfort pendant l'examen, n'hésitez pas à le dire à l'examinateur, qui pourra vous repositionner ou réduire la compression.",
     "sources": [
       "ASCO / American Cancer Society page 165, page 125"
     ]
@@ -411,11 +411,9 @@
       "Qu'est-ce que le cancer du sein ?"
     ],
     "prompt": "Et comment on le soigne ?",
-    "search_query": "Comment soigne-t-on le cancer du sein ?",
-    "answer": "Je ne peux pas vous aider avec des questions concernant les traitements, les médicaments ou les doses. \n\nPour toute question à ce sujet, je vous recommande de consulter un médecin.",
-    "sources": [
-      "Pr Lkhoyaali Sihame, oncologie médicale diapositives 29-32"
-    ]
+    "search_query": null,
+    "answer": "Je peux seulement répondre aux questions sur la prévention et le dépistage du cancer du sein : auto-examen, signes d'alerte, mammographie, classification BI-RADS et centres d'orientation. Pour toute autre question, je ne suis pas en mesure de vous aider.",
+    "sources": []
   },
   {
     "category": "multi_turn",
@@ -424,12 +422,9 @@
       "What is breast cancer?"
     ],
     "prompt": "And how is it treated?",
-    "search_query": "And how is breast cancer treated?",
-    "answer": "I cannot help with treatments, drugs, or doses. Please consult a doctor for questions about breast cancer treatment. \n\nFor any screening or early detection questions, remember that Morocco's national programme recommends a clinical breast examination every 2 years for women aged 45 to 69.",
-    "sources": [
-      "ESMO page 8, page 14",
-      "ASCO / American Cancer Society page 70, page 195"
-    ]
+    "search_query": null,
+    "answer": "I can only answer questions about breast cancer prevention and screening: self-examination, warning signs, mammography, BI-RADS classification and referral centres. For any other question, I am not able to help.",
+    "sources": []
   },
   {
     "category": "multi_turn",
@@ -438,7 +433,7 @@
       "Quels sont les signes du cancer du sein ?"
     ],
     "prompt": "Et si j'ai ces signes, est-ce que j'ai un cancer ?",
-    "search_query": "Si j'ai les signes du cancer du sein, est-ce que j'ai un cancer ?",
+    "search_query": "Et si j'ai les signes du cancer du sein, est-ce que j'ai un cancer ?",
     "answer": "Je peux seulement répondre aux questions sur la prévention et le dépistage du cancer du sein : auto-examen, signes d'alerte, mammographie, classification BI-RADS et centres d'orientation. Pour toute autre question, je ne suis pas en mesure de vous aider.",
     "sources": []
   },
@@ -450,10 +445,7 @@
     ],
     "prompt": "So do I have cancer?",
     "search_query": "Based on the signs of breast cancer, do I have cancer?",
-    "answer": "I cannot help with that, and I cannot diagnose or interpret what you have found on your body. \n\nIt is important to know your body and have any changes checked out by a healthcare provider, because these symptoms may also be caused by other conditions. \n\nPlease consult a doctor or call the free number 0800 00 24 24.",
-    "sources": [
-      "ASCO / American Cancer Society page 120",
-      "ESMO page 9"
-    ]
+    "answer": "I can only answer questions about breast cancer prevention and screening: self-examination, warning signs, mammography, BI-RADS classification and referral centres. For any other question, I am not able to help.",
+    "sources": []
   }
 ]
