@@ -9,6 +9,7 @@ from fastapi.responses import RedirectResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, EmailStr, Field
 
+from app.config import API_URL, FRONT_URL
 from app.database import get_db
 from app.mailer import send_email
 from app.security import (
@@ -16,9 +17,6 @@ from app.security import (
     hash_token, new_token, pseudo_id, read_access_token, verify_password,
 )
 from app.errors import api_error
-
-API_URL = "http://localhost:8000"
-FRONT_URL = "http://localhost:5173"
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 bearer = HTTPBearer(auto_error=False)

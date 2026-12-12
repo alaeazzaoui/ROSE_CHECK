@@ -12,7 +12,7 @@ from datetime import date
 import psycopg
 from psycopg.rows import dict_row
 
-from app.auth import FRONT_URL
+from app.config import FRONT_URL
 from app.database import DATABASE_URL
 from app.mailer import send_email
 from app.security import decrypt

@@ -185,7 +185,7 @@ npm install
 npm run dev
 ```
 
-L'application est sur http://localhost:5173. Si l'API n'est pas sur `localhost:8000`, définissez `VITE_API_URL` dans `frontend/.env.local`.
+L'application est sur http://localhost:5173. Si l'API n'est pas sur `localhost:8000`, définissez `VITE_API_URL` dans `frontend/.env.local` (modèle : `frontend/.env.example`).
 
 ## Variables d'environnement
 
@@ -202,6 +202,9 @@ Les fichiers `.env` ne doivent **jamais** être versionnés. Les modèles se tro
 | Variable | Rôle |
 |---|---|
 | `DATABASE_URL` | `postgresql://rosecheck:<mot de passe>@localhost:5440/rosecheck` |
+| `API_URL` | adresse publique de l'API, utilisée dans les liens de validation (défaut : `http://localhost:8000`) |
+| `FRONT_URL` | adresse publique du site, utilisée dans les liens des e-mails et les redirections (défaut : `http://localhost:5173`) |
+| `CORS_ORIGINS` | sites autorisés à appeler l'API, séparés par des virgules (défaut : `FRONT_URL`) |
 | `JWT_SECRET` | signature des jetons de session |
 | `HMAC_SECRET` | hachage des e-mails et pseudonymes (hexadécimal) |
 | `ENC_KEY` | clé AES-256 de chiffrement des données sensibles (64 caractères hexadécimaux) |
@@ -217,6 +220,8 @@ python -c "import secrets; print(secrets.token_hex(32))"
 ```
 
 > ⚠️ Changer `ENC_KEY` ou `HMAC_SECRET` rend illisibles les données déjà enregistrées. Conservez-les précieusement.
+
+**En production**, définissez `API_URL`, `FRONT_URL` (et si besoin `CORS_ORIGINS`) avec les vraies adresses en `https://`, ainsi que `VITE_API_URL` côté frontend avant `npm run build`. Sinon, les liens envoyés par e-mail pointent vers `localhost`, et le navigateur bloque les appels du site vers l'API.
 
 ## Données initiales
 

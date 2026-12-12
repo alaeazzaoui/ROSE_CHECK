@@ -1,0 +1,27 @@
+"""Adresses publiques de l'application, lues dans backend/.env.
+
+Les valeurs par défaut conviennent au développement local ; en production, définissez-les
+avec les vraies adresses (https://…), sinon les liens envoyés par e-mail pointeront vers localhost.
+"""
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
+
+
+def _url(name: str, default: str) -> str:
+    return (os.getenv(name) or default).strip().rstrip("/")
+
+
+# Adresse de l'API, utilisée dans les liens de validation d'e-mail.
+API_URL = _url("API_URL", "http://localhost:8000")
+# Adresse du site (frontend), utilisée dans les liens des e-mails et les redirections.
+FRONT_URL = _url("FRONT_URL", "http://localhost:5173")
+# Sites autorisés à appeler l'API depuis un navigateur (séparés par des virgules).
+CORS_ORIGINS = [
+    o.strip().rstrip("/")
+    for o in (os.getenv("CORS_ORIGINS") or FRONT_URL).split(",")
+    if o.strip()
+]
