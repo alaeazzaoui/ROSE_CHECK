@@ -95,25 +95,33 @@ ALERT_SIGN = _compile([
 # Traitements, médicaments, doses : hors périmètre (jamais de réponse générée).
 TREATMENT = _compile([
     r"chimio|radiotherapie|hormonotherapie|immunotherapie|traitement|medicament|posologie|ordonnance|tamoxifene|\bdoses?\b",
+    # verbes : « comment on le soigne ? », « peut-on en guérir ? » (« personnel soignant » n'est pas visé)
+    r"\bsoign(e|es|ent|er|e-t-on)?\b|\btraiter\b|\bguerir\b|\bgueri(t|e)?\b",
     r"chemo|radiotherapy|hormone therapy|immunotherapy|treatment|medication|dosage|\bdoses?\b|tamoxifen|prescription",
+    r"\btreat(ed|s|ing)?\b|\bcure[sd]?\b",
     r"علاج|دواء|ادويه|جرعه|كيماوي|اشعاعي",
 ])
 
 EN_WORDS = {"i", "have", "and", "the", "is", "what", "how", "my", "breast",
-            "pain", "do", "can", "should", "about", "with", "you", "are", "when"}
+            "pain", "do", "can", "should", "about", "with", "you", "are", "when",
+            "does", "it", "a", "your", "of", "to", "so", "or", "why", "this", "that", "hurt", "often"}
 FR_WORDS = {"je", "j'ai", "le", "la", "les", "des", "une", "un", "est", "comment",
             "quoi", "que", "dans", "sein", "seins", "de", "du", "et", "pour", "mon", "ma"}
 
 
-def detect_language(text: str) -> str:
+def detect_language(text: str, fallback: str = "fr") -> str:
+    """Langue du message ; `fallback` quand rien ne permet de trancher (ex. langue de la conversation)."""
     letters = [c for c in text if c.isalpha()]
     if not letters:
-        return "fr"
+        return fallback
     arabic = sum(1 for c in letters if "\u0600" <= c <= "\u06FF")
     if arabic / len(letters) > 0.3:
         return "ar"
     words = set(re.findall(r"[a-z']+", normalize(text)))
-    return "en" if len(words & EN_WORDS) > len(words & FR_WORDS) else "fr"
+    en, fr = len(words & EN_WORDS), len(words & FR_WORDS)
+    if en == fr:
+        return fallback
+    return "en" if en > fr else "fr"
 
 
 def _match(patterns: list[re.Pattern], text: str) -> bool:

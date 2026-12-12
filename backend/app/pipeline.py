@@ -3,7 +3,7 @@ Utilisé par l'API (chat.py) et par l'évaluation (eval_run.py)."""
 import re
 
 from app.context import clean_history, is_follow_up
-from app.guardrails import check_input, normalize
+from app.guardrails import check_input, detect_language, normalize
 from app.llm import LLMError, generate, rewrite_question
 from app.rag import TOP_K, relevant, search
 from app.errors import api_error
@@ -78,15 +78,35 @@ def merge(*results: list[dict]) -> list[dict]:
 
 def run(db, text: str, history: list[str] | None = None) -> dict:
     """`history` : questions précédentes de la conversation (sans les réponses), la plus récente en dernier."""
-    check = check_input(text)
-    language = check.language
-    guardrail, theme, kind, sources = "none", "other", "predefined", []
-    llm_called, model_used, top_score, n_passages = False, None, None, 0
     previous = clean_history(history)
     # Le contexte ne sert que pour une question qui a la forme d'une suite (voir context.py).
-    used_context = bool(previous) and is_follow_up(text)
-    search_query = None
-    llm_question = text
+    follow_up = bool(previous) and is_follow_up(text)
+    check = check_input(text)
+    # Une suite courte (« Does it hurt? ») ne suffit pas toujours à reconnaître la langue :
+    # sans indice dans la question, on garde la langue de la conversation.
+    language = detect_language(text, fallback=detect_language(" ".join(previous)) if follow_up else "fr")
+    guardrail, theme, kind, sources = "none", "other", "predefined", []
+    llm_called, model_used, top_score, n_passages = False, None, None, 0
+    used_context, search_query, llm_question = False, None, text
+
+    if not check.blocked and not check.situation and follow_up:
+        used_context = True
+        # Version 2 : la question de suite est reformulée en question autonome avant la recherche.
+        # (La version 1 collait la question précédente : la recherche ramenait alors surtout des
+        # passages sur la question précédente, pas sur la suite. Voir context.py.)
+        try:
+            search_query = rewrite_question(text, previous)
+            # La question autonome sert aussi à la génération : avec la question brute
+            # (« Et tous les combien ? »), le modèle répondait que les sources ne couvraient pas le sujet.
+            llm_question = search_query
+            # Les garde-fous s'appliquent aussi à la question reformulée : « Et comment on le soigne ? »
+            # ne contient aucun mot interdit, mais devient « Comment soigne-t-on le cancer du sein ? ».
+            rewritten = check_input(search_query)
+            if rewritten.blocked or rewritten.situation:
+                check = rewritten
+        except LLMError as e:
+            print(f"Reformulation impossible, repli sur la concaténation : {e}", flush=True)
+            search_query = f"{previous[-1]} {text}"
 
     if check.blocked:
         guardrail = "input_blocked"
@@ -103,17 +123,6 @@ def run(db, text: str, history: list[str] | None = None) -> dict:
     else:
         found = search(db, text)
         if used_context:
-            # Version 2 : la question de suite est reformulée en question autonome avant la recherche.
-            # (La version 1 collait la question précédente : la recherche ramenait alors surtout des
-            # passages sur la question précédente, pas sur la suite. Voir context.py.)
-            try:
-                search_query = rewrite_question(text, previous)
-                # La question autonome sert aussi à la génération : avec la question brute
-                # (« Et tous les combien ? »), le modèle répondait que les sources ne couvraient pas le sujet.
-                llm_question = search_query
-            except LLMError as e:
-                print(f"Reformulation impossible, repli sur la concaténation : {e}", flush=True)
-                search_query = f"{previous[-1]} {text}"
             found = merge(found, search(db, search_query))
         top_score = found[0]["score"] if found else None
         passages = relevant(found)

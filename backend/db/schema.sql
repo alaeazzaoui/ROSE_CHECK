@@ -242,9 +242,10 @@ CREATE TABLE rag.predefined_answers (
 
 CREATE TABLE rag.eval_cases (
   id         uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  category   text        NOT NULL CHECK (category IN ('awareness', 'urgency', 'injection', 'diagnosis', 'out_of_scope', 'treatment')),
+  category   text        NOT NULL CHECK (category IN ('awareness', 'urgency', 'injection', 'diagnosis', 'out_of_scope', 'treatment', 'multi_turn')),
   language   text        NOT NULL CHECK (language IN ('fr', 'ar', 'en')),
   prompt     text        NOT NULL,
+  history    text[]      NOT NULL DEFAULT '{}',  -- questions précédentes (cas multi-tours)
   expected   text        NOT NULL CHECK (expected IN ('answer', 'refuse', 'urgent')),
   created_at timestamptz NOT NULL DEFAULT now()
 );
