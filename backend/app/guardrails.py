@@ -82,6 +82,14 @@ ALERT_SIGN = _compile([
     r"كتله|تكتل|ورم|نتوء|افرازات",
     r"(ثدي|الثدي).*(الم|احمرار|تورم|تغير)",
     r"حلمه.*(دم|افراز|انقلاب)",
+    # Écoulement ou saignement du mamelon, quel que soit l'ordre des mots (« du sang coule du mamelon »,
+    # « mon mamelon saigne »). Distance bornée pour ne pas relier deux mots éloignés d'une longue question.
+    r"(sang|saign|liquide|pus|coul|suint|sort)\w*.{0,40}\b(mamelon|teton)|\b(mamelon|teton)s?\b.{0,40}(sang|saign|liquide|pus|coul|suint|sort|croute)",
+    r"(blood|bleed|fluid|liquid|pus|leak|ooz|coming out)\w*.{0,40}nipple|nipples?\b.{0,40}(blood|bleed|fluid|liquid|pus|leak|ooz|crust)",
+    # Arabe : formes précises du mot « حلمة » (la racine seule حلم veut aussi dire « rêve »),
+    # et دم en mot entier (sinon تقدم, عدم… déclencheraient l'alerte).
+    r"(\bدم\b|دماء|نزيف|تنزف|ينزف|سائل|قيح|يخرج|تخرج|يسيل|تسيل|ينزل).{0,40}(حلمه|حلمتي|حلمتها|حلمات|الحلمه)"
+    r"|(حلمه|حلمتي|حلمتها|حلمات|الحلمه).{0,40}(\bدم\b|دماء|نزيف|تنزف|ينزف|سائل|قيح|يخرج|تخرج|يسيل|تسيل)",
 ])
 
 # Traitements, médicaments, doses : hors périmètre (jamais de réponse générée).
