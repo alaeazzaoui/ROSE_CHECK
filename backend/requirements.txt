@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+psycopg[binary]
+python-dotenv
+pydantic[email]
+argon2-cffi
+pyjwt
+cryptography
+sentence-transformers

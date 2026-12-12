@@ -1,0 +1,24 @@
+# Secrets (les modèles sont dans .env.example)
+.env
+.env.*
+!.env.example
+
+# Dépendances et caches
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# Builds
+dist/
+
+# Documents sources sous droits d'auteur : non publiés
+# (corpus/corpus_index.json reste versionné pour pouvoir importer le corpus)
+corpus/*.pdf
+docs_cours/
+
+# Éditeurs et système
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
