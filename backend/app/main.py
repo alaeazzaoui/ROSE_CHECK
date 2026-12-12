@@ -9,6 +9,7 @@ from app.config import CORS_ORIGINS
 from app.database import get_db
 from app.exams import router as exams_router
 from app.journal import router as journal_router
+from app.reports import router as reports_router
 from app.reminders import router as reminders_router
 
 app = FastAPI(title="RoseCheck API")
@@ -28,6 +29,7 @@ app.include_router(chat_meta_router)
 app.include_router(exams_router)
 app.include_router(reminders_router)
 app.include_router(journal_router)
+app.include_router(reports_router)
 
 
 @app.get("/api/health")

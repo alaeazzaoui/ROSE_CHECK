@@ -1,5 +1,6 @@
 import { NavLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { ReportProblemButton } from "@/components/ReportProblem";
 import {
   LayoutGrid, Heart, MessageSquare, MapPin, UserRound, ChevronRight, PhoneCall, Bell, BookOpen,
 } from "lucide-react";
@@ -87,6 +88,7 @@ export default function BottomNav() {
             <bdi className="block text-sm font-bold">0800 00 24 24</bdi>
           </span>
         </a>
+        <ReportProblemButton className="flex w-full items-center gap-2 rounded-xl px-3 py-1.5 text-xs font-medium text-pink-100 transition hover:bg-white/10 hover:text-white" />
         <Item to="/profil" icon={UserRound} text={t("profile.title")} />
       </div>
     </nav>

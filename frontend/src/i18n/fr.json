@@ -180,7 +180,8 @@
     "appointment_not_found": "Ce rendez-vous est introuvable.",
     "validation": "Vérifiez les informations saisies.",
     "network": "Impossible de joindre le serveur. Vérifiez votre connexion.",
-    "server_error": "Une erreur est survenue. Réessayez dans un instant."
+    "server_error": "Une erreur est survenue. Réessayez dans un instant.",
+    "too_many_reports": "Vous avez envoyé plusieurs signalements à la suite. Réessayez dans quelques minutes."
   },
   "journal": {
     "title": "Mon journal",
@@ -418,5 +419,26 @@
     "bookCall": "Appeler le centre :",
     "bookNoPhone": "Contactez le centre ou présentez-vous à l'accueil.",
     "bookSave": "Noter mon rendez-vous pour recevoir un rappel"
+  },
+  "report": {
+    "open": "Signaler un problème",
+    "title": "Signaler un problème",
+    "close": "Fermer",
+    "categoryLabel": "De quoi s'agit-il ?",
+    "categories": {
+      "wrong_answer": "Réponse du chatbot",
+      "bug": "Quelque chose ne marche pas",
+      "display": "Affichage",
+      "account": "Compte / connexion",
+      "other": "Autre"
+    },
+    "descriptionLabel": "Décrivez le problème",
+    "placeholder": "Ce que vous faisiez, ce qui s'est passé, ce que vous attendiez…",
+    "privacy": "N'indiquez pas d'informations médicales personnelles.",
+    "answerAttached": "La réponse concernée sera identifiée (sans le texte de la conversation).",
+    "send": "Envoyer",
+    "sentTitle": "Merci !",
+    "sentText": "Votre signalement a bien été envoyé. Il nous aide à améliorer RoseCheck.",
+    "flagAnswer": "Signaler cette réponse"
   }
 }

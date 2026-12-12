@@ -1,0 +1,97 @@
+"""Signaler un problème : ouvert avec ou sans compte (une testeuse peut ne pas réussir à se connecter).
+
+Respect de la vie privée : le texte des conversations n'est jamais stocké. Pour une réponse du chatbot,
+on ne garde que l'identifiant de l'interaction (thème, langue, garde-fou déclenché…), pas le message.
+La description libre est chiffrée comme les autres textes saisis par l'utilisatrice."""
+import time
+import uuid
+from collections import defaultdict, deque
+from typing import Literal
+
+from fastapi import APIRouter, Depends, Request
+from pydantic import BaseModel, Field, field_validator
+
+from app.auth import optional_user_id
+from app.database import get_db
+from app.errors import api_error
+from app.security import encrypt
+
+router = APIRouter(prefix="/api/reports", tags=["reports"])
+
+# Limite simple contre les envois en rafale : 5 signalements par adresse IP et par 10 minutes.
+# En mémoire (un seul processus) : suffisant pour ce projet, à remplacer par Redis si plusieurs instances.
+MAX_REPORTS = 5
+WINDOW_S = 600
+_recent: dict[str, deque] = defaultdict(deque)
+
+
+def _rate_limited(key: str) -> bool:
+    now = time.monotonic()
+    hits = _recent[key]
+    while hits and now - hits[0] > WINDOW_S:
+        hits.popleft()
+    if len(hits) >= MAX_REPORTS:
+        return True
+    hits.append(now)
+    return False
+
+
+class ReportIn(BaseModel):
+    category: Literal["wrong_answer", "bug", "display", "account", "other"]
+    description: str = Field(min_length=1, max_length=2000)
+    page: str = Field(default="", max_length=200)
+    language: Literal["fr", "ar", "en"] = "fr"
+    interaction_id: uuid.UUID | None = None
+
+    @field_validator("description")
+    @classmethod
+    def not_blank(cls, v: str) -> str:
+        v = v.strip()
+        if len(v) < 5:
+            raise ValueError("description trop courte")
+        return v
+
+    @field_validator("page")
+    @classmethod
+    def path_only(cls, v: str) -> str:
+        # On garde le chemin sans les paramètres (un lien de réinitialisation contient un jeton).
+        return v.split("?")[0].split("#")[0]
+
+
+@router.post("")
+def create_report(
+    data: ReportIn,
+    request: Request,
+    user_id: str | None = Depends(optional_user_id),
+    db=Depends(get_db),
+):
+    client = request.client.host if request.client else "inconnu"
+    if _rate_limited(user_id or client):
+        raise api_error(429, "too_many_reports", "Trop de signalements, réessayez plus tard")
+
+    interaction_id = None
+    if data.interaction_id and user_id:
+        # Une interaction n'est rattachée que si elle appartient bien à la personne connectée.
+        row = db.execute(
+            "SELECT id FROM app.interactions WHERE id = %s AND user_id = %s",
+            (data.interaction_id, user_id),
+        ).fetchone()
+        interaction_id = row["id"] if row else None
+
+    row = db.execute(
+        """INSERT INTO app.problem_reports
+             (user_id, interaction_id, category, description_enc, page, language, user_agent)
+           VALUES (%s, %s, %s, %s, %s, %s, %s)
+           RETURNING id""",
+        (
+            user_id,
+            interaction_id,
+            data.category,
+            encrypt(data.description),
+            data.page,
+            data.language,
+            request.headers.get("user-agent", "")[:300],
+        ),
+    ).fetchone()
+    db.commit()
+    return {"id": str(row["id"]), "message": "Merci, votre signalement a bien été envoyé"}

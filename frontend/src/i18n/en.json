@@ -180,7 +180,8 @@
     "appointment_not_found": "This appointment could not be found.",
     "validation": "Please check the information you entered.",
     "network": "Cannot reach the server. Check your connection.",
-    "server_error": "Something went wrong. Please try again in a moment."
+    "server_error": "Something went wrong. Please try again in a moment.",
+    "too_many_reports": "You have sent several reports in a row. Please try again in a few minutes."
   },
   "journal": {
     "title": "My journal",
@@ -418,5 +419,26 @@
     "bookCall": "Call the centre:",
     "bookNoPhone": "Contact the centre or go to its reception desk.",
     "bookSave": "Save my appointment to get a reminder"
+  },
+  "report": {
+    "open": "Report a problem",
+    "title": "Report a problem",
+    "close": "Close",
+    "categoryLabel": "What is it about?",
+    "categories": {
+      "wrong_answer": "Chatbot answer",
+      "bug": "Something doesn't work",
+      "display": "Display",
+      "account": "Account / sign-in",
+      "other": "Other"
+    },
+    "descriptionLabel": "Describe the problem",
+    "placeholder": "What you were doing, what happened, what you expected…",
+    "privacy": "Please don't include personal medical information.",
+    "answerAttached": "The answer concerned will be identified (without the conversation text).",
+    "send": "Send",
+    "sentTitle": "Thank you!",
+    "sentText": "Your report has been sent. It helps us improve RoseCheck.",
+    "flagAnswer": "Report this answer"
   }
 }

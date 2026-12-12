@@ -252,6 +252,21 @@ def current_user_id(
     return user_id
 
 
+def optional_user_id(
+    credentials: HTTPAuthorizationCredentials | None = Depends(bearer), db=Depends(get_db)
+) -> str | None:
+    """Comme current_user_id, mais renvoie None au lieu d'une erreur (routes ouvertes sans compte)."""
+    if credentials is None:
+        return None
+    try:
+        user_id = read_access_token(credentials.credentials)
+    except jwt.InvalidTokenError:
+        return None
+    if db.execute("SELECT 1 FROM app.users WHERE id = %s", (user_id,)).fetchone() is None:
+        return None
+    return user_id
+
+
 @router.get("/me")
 def me(user_id: str = Depends(current_user_id), db=Depends(get_db)):
     user = db.execute(
@@ -327,6 +342,11 @@ def export_data(user_id: str = Depends(current_user_id), db=Depends(get_db)):
            FROM app.journal_notes WHERE user_id = %s ORDER BY note_date, created_at""",
         (user_id,),
     ).fetchall()
+    reports = db.execute(
+        """SELECT category, description_enc, page, status, created_at, resolved_at
+           FROM app.problem_reports WHERE user_id = %s ORDER BY created_at""",
+        (user_id,),
+    ).fetchall()
     interactions = db.execute(
         """SELECT created_at, theme, language, alert_detected, feedback
            FROM app.interactions WHERE user_id = %s ORDER BY created_at""",
@@ -371,6 +391,17 @@ def export_data(user_id: str = Depends(current_user_id), db=Depends(get_db)):
                 "created_at": a["created_at"],
             }
             for a in appointments
+        ],
+        "problem_reports": [
+            {
+                "category": r["category"],
+                "description": decrypt(bytes(r["description_enc"])),
+                "page": r["page"],
+                "status": r["status"],
+                "created_at": r["created_at"],
+                "resolved_at": r["resolved_at"],
+            }
+            for r in reports
         ],
         "journal_notes": [
             {

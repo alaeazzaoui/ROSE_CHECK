@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Loader2, MessageSquare, RotateCcw, Send, ShieldCheck, ThumbsDown, ThumbsUp } from "lucide-react";
+import { Flag, Loader2, MessageSquare, RotateCcw, Send, ShieldCheck, ThumbsDown, ThumbsUp } from "lucide-react";
+import { ReportProblemDialog } from "@/components/ReportProblem";
 import { Button } from "@/components/ui/button";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import BottomNav from "@/components/BottomNav";
@@ -125,12 +126,13 @@ function botStyle(situation?: string | null) {
 }
 
 export default function Chat() {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const code = (i18n.language || "fr").slice(0, 2);
   const lang: Lang = code === "ar" || code === "en" ? code : "fr";
   const tx = TEXTS[lang];
 
   const [messages, setMessages] = useState<Msg[]>([]);
+  const [reportFor, setReportFor] = useState<string | null>(null);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [consent, setConsent] = useState<boolean | null>(null);
@@ -322,6 +324,14 @@ export default function Chat() {
                         <ThumbsDown size={15} />
                       </button>
                       {m.rating && <span className="text-xs">{tx.thanks}</span>}
+                      <button
+                        onClick={() => setReportFor(m.interactionId ?? null)}
+                        aria-label={t("report.flagAnswer")}
+                        title={t("report.flagAnswer")}
+                        className="ms-auto rounded-full p-1.5 hover:bg-gray-100"
+                      >
+                        <Flag size={15} />
+                      </button>
                     </div>
                   )}
                 </div>
@@ -379,6 +389,12 @@ export default function Chat() {
       </p>
 
       <BottomNav />
+      <ReportProblemDialog
+        open={reportFor !== null}
+        onClose={() => setReportFor(null)}
+        category="wrong_answer"
+        interactionId={reportFor ?? undefined}
+      />
     </main>
   );
 }

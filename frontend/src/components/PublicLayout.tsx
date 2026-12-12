@@ -1,6 +1,7 @@
 import { Outlet, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Heart, ShieldCheck } from "lucide-react";
+import { ReportProblemButton } from "@/components/ReportProblem";
 
 // Image du panneau de gauche (ordinateur) selon la page ; reprend l'image qu'affiche la page sur mobile.
 const heroes: Record<string, string> = {
@@ -49,6 +50,13 @@ export default function PublicLayout() {
 
       <div className="mx-auto min-h-screen w-full max-w-md lg:max-w-lg lg:px-6 lg:py-8">
         <Outlet />
+        {/* Accessible même sans compte : une testeuse qui n'arrive pas à se connecter peut le signaler. */}
+        <div className="flex justify-center pb-6 pt-2">
+          <ReportProblemButton
+            category="account"
+            className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-gray-500 hover:bg-pink-50 hover:text-pink-700"
+          />
+        </div>
       </div>
     </div>
   );

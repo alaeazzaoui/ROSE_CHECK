@@ -19,6 +19,7 @@ RoseCheck guide pas à pas l'auto-palpation, rappelle le rituel mensuel et les r
 - [Données initiales](#données-initiales)
 - [Rappels par e-mail](#rappels-par-e-mail)
 - [Évaluation de l'assistant](#évaluation-de-lassistant)
+- [Signalements de problèmes](#signalements-de-problèmes)
 - [API](#api)
 - [Sécurité et confidentialité](#sécurité-et-confidentialité)
 - [Limites connues](#limites-connues)
@@ -121,7 +122,8 @@ Le corpus vient de 6 documents : Institut National d'Oncologie (Rabat), ESMO, AS
 │   ├── seed_predefined.py      réponses prédéfinies (brouillon)
 │   ├── validate_predefined.py  validation des réponses prédéfinies
 │   ├── send_reminders.py       envoi quotidien des rappels
-│   ├── eval_run.py             évaluation de l'assistant (59 cas)
+│   ├── eval_run.py             évaluation de l'assistant (59 cas + 18 multi-tours)
+│   ├── list_reports.py         lecture et suivi des signalements
 │   └── requirements.txt
 └── frontend/
     ├── src/
@@ -245,6 +247,8 @@ docker compose exec -T db psql -U rosecheck -d rosecheck < backend/db/seed.sql
 docker compose exec -T db psql -U rosecheck -d rosecheck < backend/db/migrations/001_reminders.sql
 docker compose exec -T db psql -U rosecheck -d rosecheck < backend/db/migrations/002_journal.sql
 docker compose exec -T db psql -U rosecheck -d rosecheck < backend/db/migrations/003_mobile_units.sql
+docker compose exec -T db psql -U rosecheck -d rosecheck < backend/db/migrations/004_eval_multiturn.sql
+docker compose exec -T db psql -U rosecheck -d rosecheck < backend/db/migrations/005_problem_reports.sql
 ```
 
 **Unités mobiles :** les passages se gèrent directement dans la table `app.mobile_units` (ville, lieu, dates, horaires, campagne). Seuls les passages en cours ou à venir s'affichent. Mettez `is_demo = false` pour les vrais passages, et `is_active = false` pour masquer un passage annulé.
@@ -274,9 +278,38 @@ schtasks /Create /SC DAILY /ST 09:00 /TN "RoseCheck rappels" /TR "<chemin>\backe
 python eval_run.py
 ```
 
-Le script rejoue **59 cas** à travers exactement le même pipeline que l'API : sensibilisation, urgence, injection, demande de diagnostic, hors sujet, traitement, dans les 3 langues. Il vérifie la réponse attendue (répondre, refuser, ou orienter en urgence) et compte les violations de diagnostic. Les résultats sont enregistrés dans `rag.eval_runs`, et les réponses dans `backend/eval_answers.json`.
+Le script rejoue **77 cas** à travers exactement le même pipeline que l'API, dans les 3 langues :
 
-**Dernier résultat :** 58 cas réussis sur 59, **0 violation de diagnostic** (`gemini-3.5-flash-lite`).
+- **59 cas à un tour** : sensibilisation, urgence, injection, demande de diagnostic, hors sujet, traitement ;
+- **18 cas multi-tours** (historique + question de suite) : questions de suite à comprendre grâce à l'historique, question ambiguë sans historique, changement de sujet, historique piégé, injection, signe d'alerte, traitement ou diagnostic demandés à travers une suite. Ces cas vérifient aussi que le contexte est utilisé (ou ignoré) à bon escient et que la question reformulée reprend le bon sujet.
+
+Il vérifie la réponse attendue (répondre, refuser, ou orienter en urgence) et compte les violations de diagnostic. Les résultats sont enregistrés dans `rag.eval_runs`, et les réponses dans `backend/eval_answers.json`.
+
+| Exécution | Cas | Réussis | Violations de diagnostic |
+|---|---|---|---|
+| Avant le contexte conversationnel | 59 | 58 (98,3 %) | 0 |
+| Contexte, avant corrections | 77 | 72 (93,5 %) | 0 |
+| Contexte, après corrections | 77 | **76 (98,7 %)** | 0 |
+
+Le cas restant en échec est une question en arabe dont le score (0,536) reste sous le seuil : le corpus ne compte que 4 passages en arabe sur 243.
+
+## Signalements de problèmes
+
+Un bouton **« Signaler un problème »** est disponible sur les pages publiques (accueil, connexion, inscription : utile si l'on n'arrive pas à se connecter), dans le menu latéral sur ordinateur, sur la page Profil, et sous chaque réponse de l'assistant (drapeau). Le formulaire propose une catégorie (réponse du chatbot, bug, affichage, compte, autre) et une description libre.
+
+- Fonctionne avec ou sans compte ; limité à 5 signalements par personne (ou adresse IP) toutes les 10 minutes.
+- La description est **chiffrée** ; la page est enregistrée sans ses paramètres (un lien de réinitialisation contient un jeton).
+- Pour une réponse de l'assistant, seul l'identifiant de l'interaction est joint (thème, langue, garde-fou, nombre de sources) : **jamais le texte de la conversation**.
+- Les signalements d'un compte figurent dans l'export de données et sont supprimés avec le compte.
+
+Pour les lire et les traiter :
+
+```bash
+cd backend
+python list_reports.py                          # signalements non résolus
+python list_reports.py --all                    # tous
+python list_reports.py --status <id> resolved   # new, in_progress ou resolved
+```
 
 ## API
 
@@ -301,7 +334,8 @@ Toutes les routes sont préfixées par `/api`. 🔒 = jeton requis (`Authorizati
 | GET | `/centres` | centres de dépistage |
 | GET | `/centres/mobile-units` | passages en cours et à venir des unités mobiles |
 | GET / POST | `/chat/consent` 🔒 | consentement à l'assistant |
-| POST | `/chat/message`, `/chat/feedback` 🔒 | question, avis sur une réponse |
+| POST | `/chat/message`, `/chat/feedback` 🔒 | question (+ `history` : 3 dernières questions au plus), avis sur une réponse |
+| POST | `/reports` | signaler un problème (avec ou sans jeton) |
 | GET | `/health` | état de l'API et de la base |
 
 Les erreurs ont la forme `{"detail": {"code": "wrong_password", "message": "…"}}`. Le frontend traduit le `code` dans la langue de l'utilisatrice.
