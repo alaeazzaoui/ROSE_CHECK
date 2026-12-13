@@ -5,7 +5,7 @@ import re
 from app.context import clean_history, is_follow_up
 from app.guardrails import check_input, detect_language, normalize
 from app.llm import LLMError, generate, rewrite_question
-from app.rag import TOP_K, relevant, search
+from app.rag import TOP_K, EmbeddingError, relevant, search
 from app.errors import api_error
 
 TOO_LONG = {
@@ -121,13 +121,19 @@ def run(db, text: str, history: list[str] | None = None) -> dict:
         if check.situation in ("urgent", "alert_sign"):
             theme = "alert_signs"
     else:
-        found = search(db, text)
-        if used_context:
-            found = merge(found, search(db, search_query))
+        try:
+            found = search(db, text)
+            if used_context:
+                found = merge(found, search(db, search_query))
+        except EmbeddingError as e:
+            print(f"Erreur d'embeddings : {e}", flush=True)
+            found = None
         top_score = found[0]["score"] if found else None
-        passages = relevant(found)
+        passages = relevant(found) if found else []
         n_passages = len(passages)
-        if not passages:
+        if found is None:
+            answer, kind = UNAVAILABLE[language], "error"
+        elif not passages:
             answer, theme = predefined(db, "out_of_scope", language), "out_of_scope"
         else:
             llm_called = True

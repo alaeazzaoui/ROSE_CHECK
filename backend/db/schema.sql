@@ -239,11 +239,13 @@ CREATE TABLE rag.chunks (
   content      text         NOT NULL,
   language     text         NOT NULL CHECK (language IN ('fr', 'ar', 'en')),
   token_count  integer,
-  embedding    vector(1024) NOT NULL,
+  embedding    vector(1024),                 -- BGE-M3 (modèle local, EMBEDDING_PROVIDER=bge-m3)
+  embedding_gemini vector(1024),             -- gemini-embedding-2 (API, EMBEDDING_PROVIDER=gemini)
   metadata     jsonb        NOT NULL DEFAULT '{}'::jsonb,
   UNIQUE (document_id, chunk_index)
 );
 CREATE INDEX chunks_embedding_idx ON rag.chunks USING hnsw (embedding vector_cosine_ops);
+CREATE INDEX chunks_embedding_gemini_idx ON rag.chunks USING hnsw (embedding_gemini vector_cosine_ops);
 CREATE INDEX chunks_language_idx ON rag.chunks (language);
 
 CREATE TABLE rag.predefined_answers (

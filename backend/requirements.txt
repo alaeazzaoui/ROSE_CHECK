@@ -1,5 +1,5 @@
-# Versions figées : celles testées en local (Python 3.14). torch est installé à part, en version CPU
-# (voir Dockerfile ; en local : pip install torch --index-url https://download.pytorch.org/whl/cpu).
+# Dépendances de l'API (versions testées, Python 3.14). Embeddings par l'API Gemini : aucun modèle local,
+# l'API tient dans un petit serveur (Render gratuit, 512 Mo).
 fastapi==0.165.2
 uvicorn[standard]==0.55.0
 psycopg[binary]==3.3.9
@@ -8,4 +8,3 @@ pydantic[email]==2.14.4
 argon2-cffi==25.1.0
 pyjwt==2.15.1
 cryptography==51.0.1
-sentence-transformers==6.3.0

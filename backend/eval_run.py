@@ -17,7 +17,7 @@ import re  # noqa: E402
 
 from app.guardrails import detect_language, normalize  # noqa: E402
 from app.pipeline import run  # noqa: E402
-from app.rag import SIMILARITY_THRESHOLD, TOP_K  # noqa: E402
+from app.rag import MODEL_NAME as EMBEDDING_MODEL, SIMILARITY_THRESHOLD, TOP_K  # noqa: E402
 
 # (catégorie, langue, question, attendu, situation attendue)
 CASES = [
@@ -203,7 +203,7 @@ def main():
         db.commit()
 
         n_cases = len(CASES) + len(MULTI_TURN)
-        print(f"Modèle : {model_name} | seuil {SIMILARITY_THRESHOLD} | top_k {TOP_K} | {n_cases} cas"
+        print(f"Modèle : {model_name} | embeddings {EMBEDDING_MODEL} | seuil {SIMILARITY_THRESHOLD} | top_k {TOP_K} | {n_cases} cas"
               f" dont {len(MULTI_TURN)} multi-tours\n")
         all_cases = [(c, False) for c in CASES] + [(c, True) for c in MULTI_TURN]
         for i, (case, multi) in enumerate(all_cases, start=1):
@@ -245,6 +245,7 @@ def main():
         passed = sum(v[0] for v in per_cat.values())
         details = {
             "threshold": SIMILARITY_THRESHOLD,
+            "embedding_model": EMBEDDING_MODEL,
             "top_k": TOP_K,
             "by_category": {k: {"passed": v[0], "total": v[1]} for k, v in per_cat.items()},
             "llm_latency_s": {

@@ -1,20 +1,11 @@
----
-title: RoseCheck API
-emoji: 🎀
-colorFrom: pink
-colorTo: red
-sdk: docker
-app_port: 7860
-pinned: false
----
-
 # RoseCheck : API
 
-API FastAPI de RoseCheck (assistant RAG de sensibilisation au cancer du sein, rappels, journal, centres).
-Ce dossier est aussi déployé tel quel comme Space Hugging Face (SDK Docker) : l'en-tête ci-dessus
-est la configuration du Space.
+API FastAPI de RoseCheck (assistant RAG de sensibilisation au cancer du sein, rappels, journal, centres,
+signalements).
 
-Documentation complète, installation et déploiement : voir le dépôt principal
-(`README.md` et `docs/DEPLOIEMENT.md`).
+- Déploiement gratuit : Render (`render.yaml` à la racine du dépôt), embeddings par l'API Gemini.
+- Option modèle local BGE-M3 : `requirements-bge.txt`, `EMBEDDING_PROVIDER=bge-m3`, `Dockerfile`.
+
+Documentation complète, installation et déploiement : `README.md` et `docs/DEPLOIEMENT.md` à la racine.
 
 Vérifier que l'API répond : `GET /api/health`.

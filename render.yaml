@@ -1,0 +1,40 @@
+# Déploiement de l'API sur Render (offre gratuite, sans carte bancaire). Voir docs/DEPLOIEMENT.md.
+# Les valeurs « sync: false » sont des secrets saisis dans le tableau de bord Render, jamais dans le dépôt.
+services:
+  - type: web
+    name: rosecheck-api
+    runtime: python
+    plan: free
+    region: virginia            # à côté de la base Neon (AWS us-east-1)
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips="*"
+    healthCheckPath: /api/health
+    autoDeploy: true            # redéploie à chaque push sur GitHub
+    envVars:
+      - key: EMBEDDING_PROVIDER
+        value: gemini
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: LLM_MODEL
+        value: gemini-3.5-flash-lite
+      - key: LLM_FALLBACK_MODEL
+        value: gemini-2.5-flash
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: HMAC_SECRET
+        sync: false
+      - key: ENC_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+      - key: REPORTS_EMAIL
+        sync: false
+      - key: FRONT_URL
+        sync: false

@@ -1,0 +1,4 @@
+# Option : modèle d'embeddings local BGE-M3 (EMBEDDING_PROVIDER=bge-m3), ~3 Go de mémoire.
+# Installer torch en version CPU d'abord : pip install torch --index-url https://download.pytorch.org/whl/cpu
+-r requirements.txt
+sentence-transformers==6.3.0

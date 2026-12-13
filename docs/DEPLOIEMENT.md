@@ -1,25 +1,30 @@
 # Déploiement de RoseCheck
 
-Mise en ligne gratuite, en trois services :
+Mise en ligne gratuite et **sans carte bancaire** :
 
 | Partie | Service | Offre gratuite | Adresse obtenue |
 |---|---|---|---|
 | Base de données (PostgreSQL + pgvector) | [Neon](https://neon.tech) | 0,5 Go | `postgresql://…neon.tech/neondb` |
-| API (FastAPI + modèle BGE-M3) | [Hugging Face Spaces](https://huggingface.co/spaces) (Docker) | 2 vCPU, 16 Go de RAM | `https://<compte>-rosecheck-api.hf.space` |
+| API (FastAPI) | [Render](https://render.com) | 512 Mo, mise en veille après 15 min sans visite | `https://rosecheck-api.onrender.com` |
+| Embeddings (recherche RAG) | API Gemini (`gemini-embedding-2`) | quota gratuit par minute | |
 | Interface (React) | [Vercel](https://vercel.com) | illimitée pour un projet personnel | `https://<projet>.vercel.app` |
 | E-mails | [Brevo](https://www.brevo.com) (API HTTP) ; secours : relais Gmail (Apps Script) | 300 e-mails / jour | |
 | Rappels quotidiens | GitHub Actions | | |
 
-**Pourquoi ces choix.** Le modèle d'embeddings BGE-M3 demande environ 3 Go de mémoire : les offres gratuites
-habituelles pour une API (512 Mo) ne suffisent pas, alors qu'un Space Hugging Face en offre 16. Neon fournit
-PostgreSQL avec l'extension pgvector. Hugging Face bloque les ports SMTP sortants : les e-mails passent donc
-par HTTPS : l'API de Brevo (`app/mailer.py`), ou à défaut un petit script Google Apps Script qui envoie
-depuis le compte Gmail de l'équipe (`docs/relais-gmail.gs`). Si `MAIL_RELAY_URL` est rempli, le relais
-est utilisé en priorité ; sinon, Brevo.
+**Pourquoi ces choix.** Le RAG a été mis au point avec le modèle d'embeddings local BGE-M3, qui demande
+environ 3 Go de mémoire. Les hébergeurs qui offrent autant (Hugging Face Spaces Docker, Google Cloud Run,
+Oracle Cloud) exigent désormais un abonnement ou une carte bancaire. En production, les vecteurs sont donc
+calculés par l'API d'embeddings de Gemini (`EMBEDDING_PROVIDER=gemini`, la même clé que pour les réponses) :
+l'API n'a plus de modèle à charger et tourne en environ 75 Mo, dans l'offre gratuite de Render. BGE-M3 reste
+disponible (`EMBEDDING_PROVIDER=bge-m3`, `requirements-bge.txt`, `Dockerfile`) ; les deux modèles ont été
+comparés sur le jeu d'évaluation (voir le README). Neon fournit PostgreSQL avec l'extension pgvector.
+Les e-mails passent par HTTPS (l'API de Brevo, `app/mailer.py`), ou à défaut par un petit script Google
+Apps Script qui envoie depuis le compte Gmail de l'équipe (`docs/relais-gmail.gs`). Si `MAIL_RELAY_URL` est
+rempli, le relais est utilisé en priorité ; sinon, Brevo.
 
-**Limites à connaître.** Un Space gratuit se met en veille après 48 h sans visite : la première visite le
-réveille en 1 à 2 minutes (le workflow des rappels le réveille chaque jour). Le quota gratuit de Gemini limite
-le nombre de questions par minute.
+**Limites à connaître.** L'API gratuite de Render se met en veille après 15 minutes sans visite : la première
+visite la réveille en 30 à 60 secondes (le workflow des rappels la réveille aussi chaque jour). Le quota
+gratuit de Gemini limite le nombre de questions par minute.
 
 ---
 
@@ -38,7 +43,7 @@ les données déjà enregistrées deviendraient illisibles.
 ## 1. Base de données : Neon
 
 1. Créez un compte sur neon.tech, puis un projet `rosecheck` (PostgreSQL 16 ou plus).
-   Région : **AWS US East (N. Virginia)**, la plus proche des serveurs de Hugging Face.
+   Région : **AWS US East (N. Virginia)**, à côté de l'API (Render, région Virginia).
 2. Dans *Connection Details*, copiez l'adresse de connexion **directe** (décochez *Connection pooling*) :
    `postgresql://neondb_owner:…@ep-….us-east-1.aws.neon.tech/neondb?sslmode=require`
 3. Créez le schéma et copiez les données de référence depuis votre base locale (Docker doit tourner) :
@@ -51,6 +56,12 @@ les données déjà enregistrées deviendraient illisibles.
    Le script crée les tables, puis copie le corpus (6 documents, 243 passages avec leurs vecteurs), les
    12 réponses prédéfinies, les centres et les unités mobiles. Il ne copie **aucun compte ni donnée
    personnelle**. On peut le relancer sans risque.
+4. Appliquez la migration des vecteurs Gemini puis calculez-les (environ 2 minutes, quota gratuit) :
+
+   ```powershell
+   psql "<adresse Neon>" -f db/migrations/006_gemini_embeddings.sql   # ou l'éditeur SQL de la console Neon
+   .\.venv\Scripts\python.exe embed_corpus.py "<adresse Neon>"
+   ```
 
 ## 2. E-mails
 
@@ -82,54 +93,36 @@ les données déjà enregistrées deviendraient illisibles.
 6. Si vous modifiez le script plus tard : *Déployer* > *Gérer les déploiements* > modifier > *Nouvelle version*
    (l'URL ne change pas).
 
-## 3. API : Hugging Face Spaces
+## 3. API : Render
 
-1. Créez un compte sur huggingface.co, puis **New Space** :
-   - nom : `rosecheck-api` ; SDK : **Docker** (modèle *Blank*) ; matériel : **CPU basic (free)** ;
-   - visibilité : **Public** (un Space privé refuse les appels de l'interface). Le code est déjà public sur
-     GitHub ; les secrets, eux, restent cachés.
-2. L'adresse de l'API sera `https://<compte>-rosecheck-api.hf.space`.
-3. *Settings* > *Variables and secrets* :
+1. Créez un compte sur render.com avec GitHub (aucune carte demandée pour l'offre gratuite).
+2. **New** > **Blueprint** > choisissez le dépôt `ROSE_CHECK`. Render lit `render.yaml` (racine du dépôt) :
+   service web Python `rosecheck-api`, offre gratuite, région Virginia, dossier `backend`,
+   vérification de santé sur `/api/health`, redéploiement automatique à chaque `git push`.
+3. Render demande les valeurs secrètes (`sync: false`) :
 
-   | Type | Nom | Valeur |
-   |---|---|---|
-   | Secret | `DATABASE_URL` | adresse Neon (étape 1) |
-   | Secret | `JWT_SECRET`, `HMAC_SECRET`, `ENC_KEY` | étape 0 |
-   | Secret | `GEMINI_API_KEY` | votre clé Gemini |
-   | Secret | `BREVO_API_KEY` | étape 2 |
-   | Variable | `SMTP_FROM` | `RoseCheck <adresse-validee@...>` |
-   | Secret | `MAIL_RELAY_URL`, `MAIL_RELAY_SECRET` | seulement si vous utilisez le relais Gmail |
-   | Variable | `API_URL` | `https://<compte>-rosecheck-api.hf.space` |
-   | Variable | `FRONT_URL` | `https://<projet>.vercel.app` (étape 4) |
-   | Variable | `LLM_PROVIDER` | `gemini` |
-   | Variable | `LLM_MODEL` | `gemini-3.5-flash-lite` |
-   | Variable | `LLM_FALLBACK_MODEL` | `gemini-2.5-flash` |
+   | Nom | Valeur |
+   |---|---|
+   | `DATABASE_URL` | adresse Neon directe (étape 1) |
+   | `JWT_SECRET`, `HMAC_SECRET`, `ENC_KEY` | étape 0 |
+   | `GEMINI_API_KEY` | votre clé Gemini (réponses et embeddings) |
+   | `BREVO_API_KEY`, `SMTP_FROM` | étape 2 |
+   | `REPORTS_EMAIL` | adresse prévenue à chaque signalement |
+   | `FRONT_URL` | `https://<projet>.vercel.app` (étape 4 ; corrigeable ensuite) |
 
-4. Créez un jeton d'accès Hugging Face en écriture (*Settings* > *Access Tokens* > *Write*).
-5. Envoyez le dossier `backend/` sur le Space (depuis la racine du dépôt) :
-
-   ```powershell
-   git remote add hf https://huggingface.co/spaces/<compte>/rosecheck-api
-   git subtree split --prefix backend -b hf-deploy
-   git push hf hf-deploy:main --force
-   git branch -D hf-deploy
-   ```
-
-   Identifiant : votre nom de compte Hugging Face ; mot de passe : le jeton d'accès.
-   `backend/README.md` sert de configuration au Space (SDK Docker, port 7860).
-
-6. La construction prend environ 10 minutes (téléchargement de torch et du modèle). Vérifiez ensuite
-   `https://<compte>-rosecheck-api.hf.space/api/health` → `{"status":"ok","database":"ok"}`.
+   `API_URL` n'est pas nécessaire : Render fournit l'adresse publique (`RENDER_EXTERNAL_URL`).
+4. Le premier déploiement prend 2 à 3 minutes. Vérifiez ensuite
+   `https://rosecheck-api.onrender.com/api/health` → `{"status":"ok","database":"ok"}`.
 
 ## 4. Interface : Vercel
 
 1. Créez un compte sur vercel.com avec GitHub, puis **Add New** > **Project** > importez le dépôt `ROSE_CHECK`.
 2. *Root Directory* : `frontend`. Framework : Vite (détecté).
-3. *Environment Variables* : `VITE_API_URL` = `https://<compte>-rosecheck-api.hf.space`.
+3. *Environment Variables* : `VITE_API_URL` = l'adresse Render (`https://rosecheck-api.onrender.com`).
 4. **Deploy**. `frontend/vercel.json` renvoie toutes les adresses vers l'application (sinon, recharger
    `/chat` donnerait une erreur 404).
-5. Si l'adresse obtenue diffère de celle indiquée dans `FRONT_URL` (étape 3), corrigez la variable sur le
-   Space (il redémarre tout seul). `FRONT_URL` sert aux liens des e-mails et aux autorisations CORS : une
+5. Si l'adresse obtenue diffère de celle indiquée dans `FRONT_URL` (étape 3), corrigez la variable sur
+   Render (*Environment*, le service redémarre tout seul). `FRONT_URL` sert aux liens des e-mails et aux autorisations CORS : une
    mauvaise valeur bloque tous les appels de l'interface.
 
 ## 5. Rappels quotidiens : GitHub Actions
@@ -137,7 +130,7 @@ les données déjà enregistrées deviendraient illisibles.
 Sur GitHub, dans le dépôt : *Settings* > *Secrets and variables* > *Actions*.
 
 - **Secrets** : `DATABASE_URL`, `JWT_SECRET`, `HMAC_SECRET`, `ENC_KEY`, `BREVO_API_KEY`, `SMTP_FROM`
-  (mêmes valeurs que sur le Space ; ou `MAIL_RELAY_URL` et `MAIL_RELAY_SECRET` pour le relais Gmail).
+  (mêmes valeurs que sur Render ; ou `MAIL_RELAY_URL` et `MAIL_RELAY_SECRET` pour le relais Gmail).
 - **Variables** : `API_URL`, `FRONT_URL`, et `REMINDERS_ENABLED` = `true`.
 
 Le workflow `.github/workflows/rappels.yml` s'exécute chaque jour à 9 h (heure du Maroc). Pour l'essayer :
@@ -147,7 +140,7 @@ workflow* les relance.
 
 ## 6. Vérifications
 
-1. `…hf.space/api/health` répond `ok`.
+1. `…onrender.com/api/health` répond `ok`.
 2. Sur l'interface : inscription → e-mail de validation reçu → connexion.
 3. Assistant : « Comment faire l'autopalpation ? » donne une réponse avec sources, puis « Et à quel moment
    du cycle ? » (question de suite).
@@ -159,6 +152,6 @@ workflow* les relance.
 ## 7. Mettre à jour
 
 - **Interface** : `git push` sur GitHub suffit, Vercel redéploie automatiquement.
-- **API** : refaire les commandes `git subtree split` / `git push hf` de l'étape 3.5.
+- **API** : `git push` aussi : Render redéploie automatiquement.
 - **Base** : appliquer les nouvelles migrations de `backend/db/migrations/` sur Neon
   (éditeur SQL de la console Neon, ou `psql "<adresse>" -f <fichier>`).

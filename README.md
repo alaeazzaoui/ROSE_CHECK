@@ -290,9 +290,12 @@ Il vérifie la réponse attendue (répondre, refuser, ou orienter en urgence) et
 |---|---|---|---|
 | Avant le contexte conversationnel | 59 | 58 (98,3 %) | 0 |
 | Contexte, avant corrections | 77 | 72 (93,5 %) | 0 |
-| Contexte, après corrections | 77 | **76 (98,7 %)** | 0 |
+| Contexte, après corrections (BGE-M3, seuil 0,555) | 77 | 76 (98,7 %) | 0 |
+| Embeddings Gemini (`gemini-embedding-2`, seuil 0,679) | 77 | **77 (100 %)** | 0 |
 
-Le cas restant en échec est une question en arabe dont le score (0,536) reste sous le seuil : le corpus ne compte que 4 passages en arabe sur 243.
+Avec BGE-M3, le cas en échec est une question en arabe dont le score (0,536) reste sous le seuil : le corpus ne compte que 4 passages en arabe sur 243. Le modèle de Gemini, plus multilingue, la rapproche des passages en français (0,764).
+
+**Comparaison des deux modèles d'embeddings** (`calibrate_threshold.py`) : sur les 24 questions qui atteignent la recherche, les deux séparent nettement les questions à traiter des questions hors sujet (écart de 0,146 pour BGE-M3, 0,144 pour Gemini). Le seuil de Gemini a été calibré sur ce même jeu de questions : le 100 % est donc à confirmer sur de nouvelles questions. Gemini ajoute un appel réseau (latence médiane de la génération 2,5 s contre 1,8 s) mais supprime le modèle de 3 Go, ce qui permet l'hébergement gratuit.
 
 ## Signalements de problèmes
 
@@ -314,9 +317,9 @@ python list_reports.py --status <id> resolved   # new, in_progress ou resolved
 
 ## Déploiement
 
-Mise en ligne gratuite : base **Neon** (PostgreSQL + pgvector), API sur **Hugging Face Spaces** (Docker, 16 Go de RAM pour le modèle BGE-M3), interface sur **Vercel**, e-mails par **Brevo** (ou un relais Gmail en secours), rappels quotidiens par **GitHub Actions**. Guide pas à pas : [docs/DEPLOIEMENT.md](docs/DEPLOIEMENT.md).
+Mise en ligne gratuite, sans carte bancaire : base **Neon** (PostgreSQL + pgvector), API sur **Render**, interface sur **Vercel**, e-mails par **Brevo** (ou un relais Gmail en secours), rappels quotidiens par **GitHub Actions**. En production, les vecteurs de recherche sont calculés par l'API d'embeddings de **Gemini** (`gemini-embedding-2`) : BGE-M3 demande environ 3 Go de mémoire, que seules des offres payantes fournissent. Guide pas à pas : [docs/DEPLOIEMENT.md](docs/DEPLOIEMENT.md).
 
-Fichiers concernés : `backend/Dockerfile`, `backend/README.md` (configuration du Space), `backend/deploy_db.py` (schéma + copie du corpus vers la production, sans données personnelles), `frontend/vercel.json`, `.github/workflows/rappels.yml`.
+Fichiers concernés : `render.yaml`, `backend/deploy_db.py` (schéma + copie du corpus vers la production, sans données personnelles), `backend/embed_corpus.py` (vecteurs Gemini du corpus), `backend/calibrate_threshold.py` (seuil de similarité), `frontend/vercel.json`, `.github/workflows/rappels.yml`. Option modèle local : `backend/requirements-bge.txt`, `backend/Dockerfile`, `backend/deploy_cloudrun.py`.
 
 ## API
 

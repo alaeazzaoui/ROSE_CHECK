@@ -16,7 +16,8 @@ def _url(name: str, default: str) -> str:
 
 
 # Adresse de l'API, utilisée dans les liens de validation d'e-mail.
-API_URL = _url("API_URL", "http://localhost:8000")
+# Sur Render, RENDER_EXTERNAL_URL (fourni automatiquement) donne l'adresse publique du service.
+API_URL = _url("API_URL", os.getenv("RENDER_EXTERNAL_URL") or "http://localhost:8000")
 # Adresse du site (frontend), utilisée dans les liens des e-mails et les redirections.
 FRONT_URL = _url("FRONT_URL", "http://localhost:5173")
 # Sites autorisés à appeler l'API depuis un navigateur (séparés par des virgules).

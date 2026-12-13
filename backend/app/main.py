@@ -17,11 +17,12 @@ from app.reminders import router as reminders_router
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    # Le modèle d'embeddings est chargé en arrière-plan dès le démarrage : la première question
-    # après un réveil du serveur n'attend pas ce chargement (5 à 15 s).
-    from app.rag import get_model
+    # Avec BGE-M3 (modèle local), le modèle est chargé en arrière-plan dès le démarrage : la première
+    # question après un réveil du serveur n'attend pas ce chargement (5 à 15 s). Rien à charger avec Gemini.
+    from app.rag import PROVIDER, get_model
 
-    threading.Thread(target=get_model, daemon=True).start()
+    if PROVIDER == "bge-m3":
+        threading.Thread(target=get_model, daemon=True).start()
     yield
 
 
