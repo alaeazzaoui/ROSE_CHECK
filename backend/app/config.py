@@ -25,3 +25,6 @@ CORS_ORIGINS = [
     for o in (os.getenv("CORS_ORIGINS") or FRONT_URL).split(",")
     if o.strip()
 ]
+# Adresse(s) de l'équipe prévenue(s) par e-mail à chaque signalement (séparées par des virgules).
+# Vide : pas de notification, les signalements se lisent avec list_reports.py.
+REPORTS_EMAILS = [e.strip() for e in (os.getenv("REPORTS_EMAIL") or "").split(",") if e.strip()]

@@ -8,12 +8,14 @@ import uuid
 from collections import defaultdict, deque
 from typing import Literal
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, BackgroundTasks, Depends, Request
 from pydantic import BaseModel, Field, field_validator
 
 from app.auth import optional_user_id
+from app.config import REPORTS_EMAILS
 from app.database import get_db
 from app.errors import api_error
+from app.mailer import send_email
 from app.security import encrypt
 
 router = APIRouter(prefix="/api/reports", tags=["reports"])
@@ -34,6 +36,34 @@ def _rate_limited(key: str) -> bool:
         return True
     hits.append(now)
     return False
+
+
+LABELS = {
+    "wrong_answer": "Réponse du chatbot",
+    "bug": "Quelque chose ne marche pas",
+    "display": "Affichage",
+    "account": "Compte / connexion",
+    "other": "Autre",
+}
+
+
+def notify_team(report_id: str, data: "ReportIn", with_account: bool, answer: dict | None) -> None:
+    """Prévient l'équipe par e-mail. Lancé après la réponse : un échec d'envoi n'empêche pas le signalement.
+    Le message ne contient ni l'adresse e-mail ni l'identifiant de la personne."""
+    lines = [
+        f"Catégorie : {LABELS[data.category]}",
+        f"Page : {data.page or '-'}",
+        f"Langue : {data.language}",
+        f"Envoyé {'avec' if with_account else 'sans'} compte",
+    ]
+    if answer:
+        lines.append(f"Réponse signalée : thème {answer['theme']}, garde-fou {answer['guardrail']}, "
+                     f"{answer['sources_count']} source(s)")
+    lines += ["", "Description :", data.description, "", f"Référence : {report_id}",
+              f"Suivi : python list_reports.py --status {report_id} resolved"]
+    for to in REPORTS_EMAILS:
+        if not send_email(to, f"[RoseCheck] Signalement : {LABELS[data.category]}", "\n".join(lines)):
+            print(f"Notification du signalement {report_id} non envoyée", flush=True)
 
 
 class ReportIn(BaseModel):
@@ -62,6 +92,7 @@ class ReportIn(BaseModel):
 def create_report(
     data: ReportIn,
     request: Request,
+    background: BackgroundTasks,
     user_id: str | None = Depends(optional_user_id),
     db=Depends(get_db),
 ):
@@ -69,14 +100,14 @@ def create_report(
     if _rate_limited(user_id or client):
         raise api_error(429, "too_many_reports", "Trop de signalements, réessayez plus tard")
 
-    interaction_id = None
+    interaction_id, answer = None, None
     if data.interaction_id and user_id:
         # Une interaction n'est rattachée que si elle appartient bien à la personne connectée.
-        row = db.execute(
-            "SELECT id FROM app.interactions WHERE id = %s AND user_id = %s",
+        answer = db.execute(
+            "SELECT id, theme, guardrail, sources_count FROM app.interactions WHERE id = %s AND user_id = %s",
             (data.interaction_id, user_id),
         ).fetchone()
-        interaction_id = row["id"] if row else None
+        interaction_id = answer["id"] if answer else None
 
     row = db.execute(
         """INSERT INTO app.problem_reports
@@ -94,4 +125,6 @@ def create_report(
         ),
     ).fetchone()
     db.commit()
+    if REPORTS_EMAILS:
+        background.add_task(notify_team, str(row["id"]), data, user_id is not None, answer)
     return {"id": str(row["id"]), "message": "Merci, votre signalement a bien été envoyé"}

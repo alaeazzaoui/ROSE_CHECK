@@ -77,7 +77,7 @@ def main() -> None:
     missing = [k for k, v in env.items() if not v]
     if missing:
         sys.exit(f"Valeurs manquantes dans .env.production : {', '.join(missing)}")
-    for key in ("FRONT_URL", "CORS_ORIGINS", "API_URL", "MAIL_RELAY_URL", "MAIL_RELAY_SECRET"):
+    for key in ("FRONT_URL", "CORS_ORIGINS", "API_URL", "MAIL_RELAY_URL", "MAIL_RELAY_SECRET", "REPORTS_EMAIL"):
         if value(key):
             env[key] = value(key)
 
