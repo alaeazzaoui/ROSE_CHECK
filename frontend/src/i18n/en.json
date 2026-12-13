@@ -7,7 +7,7 @@
     "f1t": "100% Confidential & Private",
     "f1d": "Your data remains exclusively private, encrypted, and protected on your phone.",
     "f2t": "Simple, Guided Steps",
-    "f2d": "A gentle monthly routine that takes 5 minutes, explained respectfully and without embarrassment.",
+    "f2d": "A simple monthly check that takes 5 minutes, explained respectfully and without embarrassment.",
     "f3t": "Verified Medical Network",
     "f3d": "Regional screening centers (CSLS, clinics, university hospitals) and specialists near you across Morocco.",
     "infoTitle": "Essential Information",
@@ -73,21 +73,21 @@
   },
   "reminders": {
     "title": "My reminders",
-    "subtitle": "Your monthly ritual and your appointments",
+    "subtitle": "Your monthly check and your appointments",
     "loading": "Loading…",
-    "ritualTitle": "Monthly ritual",
+    "ritualTitle": "Monthly check",
     "status": {
-      "off": "No ritual day chosen yet.",
-      "done": "This month's ritual is done. Next one on {{date}}.",
-      "upcoming": "Next ritual on {{date}}.",
-      "today": "Today is your monthly ritual day.",
-      "late": "Ritual planned for {{date}}, not done yet this month."
+      "off": "No check day chosen yet.",
+      "done": "This month's check is done. Next one on {{date}}.",
+      "upcoming": "Next check on {{date}}.",
+      "today": "Today is your monthly check day.",
+      "late": "Check planned for {{date}}, not done yet this month."
     },
     "lastExam": "Last recorded self-examination: {{date}}",
-    "dayLabel": "Ritual day each month",
+    "dayLabel": "Check day each month",
     "dayOff": "No reminder",
     "dayOption": "Day {{day}} of the month",
-    "dayHint": "Pick a day that is easy to remember. The ritual counts as done as soon as you record a self-examination during the month.",
+    "dayHint": "Pick a day that is easy to remember. The check counts as done as soon as you record a self-examination during the month.",
     "startExam": "Do my self-examination",
     "emailTitle": "Email reminders",
     "emailOptIn": "I want to receive my reminders by email.",
@@ -158,7 +158,7 @@
     "deleteList": [
       "your account, your email and your photo;",
       "your self-examinations, their details and your journal notes;",
-      "your monthly ritual, your appointments and your reminders;",
+      "your monthly check day, your appointments and your reminders;",
       "your consents and your conversations with the assistant."
     ],
     "deletePassword": "Your password, to confirm",
@@ -246,8 +246,8 @@
   },
   "home": {
     "manageReminders": "Manage my reminders",
-    "ritualsCount_one": "{{count}} ritual",
-    "ritualsCount_other": "{{count}} rituals",
+    "ritualsCount_one": "{{count}} check",
+    "ritualsCount_other": "{{count}} checks",
     "ritualsYear": "completed in {{year}}",
     "doneThisMonth": "Done this month",
     "monthsAgo_one": "{{count}} month ago",
@@ -260,15 +260,15 @@
     "hello": "Hello",
     "intro": "Your space for peace of mind and everyday health care.",
     "tag": "Solidarity & Support",
-    "ritual": "This Month's Routine",
-    "ritualNext": "Next recommended routine in 8 days",
+    "ritual": "This Month's Check",
+    "ritualNext": "Next recommended check in 8 days",
     "ritualDate": "(around October 22)",
     "start": "Start My Guided Breast Self-Examination",
     "landmarks": "My Health Milestones",
     "year": "Year 2024",
     "follow": "Preventive Follow-Up",
     "upToDate": "Up to date",
-    "rituals": "3 routines",
+    "rituals": "3 checks",
     "ritualsSub": "completed in 2024",
     "regular": "Excellent consistency",
     "screening": "Medical Screening",
@@ -302,7 +302,7 @@
     "centersShort": "Centers"
   },
   "exam": {
-    "badge": "Prevention Routine • Step {{n}} of 4",
+    "badge": "Guided Check • Step {{n}} of 4",
     "tabs": {
       "mirror": "1. Mirror",
       "standing": "2. Standing",
@@ -316,7 +316,7 @@
     },
     "next": "Next step: {{name}}",
     "prev": "Previous",
-    "finish": "Finish Routine",
+    "finish": "Finish Check",
     "calm": "Quiet Room",
     "light": "Good Lighting",
     "signsTitle": "Signs to Watch For",
@@ -361,11 +361,11 @@
       ]
     },
     "review": {
-      "title": "Your Routine Summary",
+      "title": "Your Check Summary",
       "desc": "Indicate what you noticed. This information remains private.",
       "time": "1 minute",
       "prompt": "Did you notice any of these signs?",
-      "none": "No signs reported. Continue your routine every month.",
+      "none": "No signs reported. Repeat your check every month.",
       "some": "You reported one or more signs. This does not mean you have a diagnosis, but we recommend consulting a healthcare professional promptly.",
       "find": "Find a Center"
     }

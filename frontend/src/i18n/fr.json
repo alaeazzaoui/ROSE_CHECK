@@ -7,7 +7,7 @@
     "f1t": "100% Confidentiel & Discret",
     "f1d": "Vos données restent exclusivement privées, chiffrées et protégées sur votre téléphone.",
     "f2t": "Gestes simples & guidés",
-    "f2d": "Un rituel mensuel bienveillant en 5 minutes, expliqué sans tabou avec respect et délicatesse.",
+    "f2d": "Un contrôle par mois, en 5 minutes, expliqué simplement, avec respect et délicatesse.",
     "f3t": "Réseau médical vérifié",
     "f3d": "Centres de dépistage régionaux (CSLS, cliniques, CHU) et spécialistes à proximité au Royaume.",
     "infoTitle": "Information essentielle",
@@ -73,21 +73,21 @@
   },
   "reminders": {
     "title": "Mes rappels",
-    "subtitle": "Votre rituel du mois et vos rendez-vous",
+    "subtitle": "Votre contrôle du mois et vos rendez-vous",
     "loading": "Chargement…",
-    "ritualTitle": "Rituel du mois",
+    "ritualTitle": "Contrôle du mois",
     "status": {
-      "off": "Aucun jour de rituel choisi pour l'instant.",
-      "done": "Rituel du mois fait. Prochain le {{date}}.",
-      "upcoming": "Prochain rituel le {{date}}.",
-      "today": "C'est aujourd'hui : votre rituel du mois.",
-      "late": "Rituel prévu le {{date}}, pas encore fait ce mois-ci."
+      "off": "Aucun jour de contrôle choisi pour l'instant.",
+      "done": "Contrôle du mois fait. Prochain le {{date}}.",
+      "upcoming": "Prochain contrôle le {{date}}.",
+      "today": "C'est aujourd'hui : votre contrôle du mois.",
+      "late": "Contrôle prévu le {{date}}, pas encore fait ce mois-ci."
     },
     "lastExam": "Dernière auto-palpation enregistrée : {{date}}",
-    "dayLabel": "Jour du rituel chaque mois",
+    "dayLabel": "Jour du contrôle chaque mois",
     "dayOff": "Pas de rappel",
     "dayOption": "Le {{day}} du mois",
-    "dayHint": "Choisissez un jour facile à retenir. Le rituel compte comme fait dès que vous enregistrez une auto-palpation dans le mois.",
+    "dayHint": "Choisissez un jour facile à retenir. Le contrôle compte comme fait dès que vous enregistrez une auto-palpation dans le mois.",
     "startExam": "Faire mon auto-palpation",
     "emailTitle": "Rappels par e-mail",
     "emailOptIn": "Je souhaite recevoir mes rappels par e-mail.",
@@ -158,7 +158,7 @@
     "deleteList": [
       "votre compte, votre e-mail et votre photo ;",
       "vos auto-examens, leurs détails et les notes de votre journal ;",
-      "votre rituel du mois, vos rendez-vous et vos rappels ;",
+      "votre jour de contrôle, vos rendez-vous et vos rappels ;",
       "vos consentements et vos échanges avec l'assistant."
     ],
     "deletePassword": "Votre mot de passe, pour confirmer",
@@ -246,8 +246,8 @@
   },
   "home": {
     "manageReminders": "Gérer mes rappels",
-    "ritualsCount_one": "{{count}} rituel",
-    "ritualsCount_other": "{{count}} rituels",
+    "ritualsCount_one": "{{count}} contrôle",
+    "ritualsCount_other": "{{count}} contrôles",
     "ritualsYear": "complétés en {{year}}",
     "doneThisMonth": "Fait ce mois-ci",
     "monthsAgo_one": "Il y a {{count}} mois",
@@ -260,15 +260,15 @@
     "hello": "Bonjour",
     "intro": "Votre espace de sérénité pour prendre soin de votre santé au quotidien.",
     "tag": "Solidarité & Écoute",
-    "ritual": "Rituel du mois",
-    "ritualNext": "Prochain rituel recommandé dans 8 jours",
+    "ritual": "Contrôle du mois",
+    "ritualNext": "Prochain contrôle recommandé dans 8 jours",
     "ritualDate": "(autour du 22 octobre)",
     "start": "Commencer mon auto-palpation guidée",
     "landmarks": "Mes repères santé",
     "year": "Année 2024",
     "follow": "Suivi préventif",
     "upToDate": "À jour",
-    "rituals": "3 rituels",
+    "rituals": "3 contrôles",
     "ritualsSub": "complétés en 2024",
     "regular": "Très bonne régularité",
     "screening": "Dépistage médical",
@@ -302,7 +302,7 @@
     "centersShort": "Centres"
   },
   "exam": {
-    "badge": "Rituel de Prévention • Étape {{n}} sur 4",
+    "badge": "Contrôle guidé • Étape {{n}} sur 4",
     "tabs": {
       "mirror": "1. Miroir",
       "standing": "2. Debout",
@@ -316,7 +316,7 @@
     },
     "next": "Étape suivante : {{name}}",
     "prev": "Précédent",
-    "finish": "Terminer le rituel",
+    "finish": "Terminer le contrôle",
     "calm": "Pièce calme",
     "light": "Lumière claire",
     "signsTitle": "Signes d'attention",
@@ -361,11 +361,11 @@
       ]
     },
     "review": {
-      "title": "Bilan de votre rituel",
+      "title": "Bilan de votre contrôle",
       "desc": "Indiquez ce que vous avez remarqué. Ces informations restent privées.",
       "time": "1 min",
       "prompt": "Avez-vous remarqué l'un de ces signes ?",
-      "none": "Aucun signe signalé. Continuez votre rituel chaque mois.",
+      "none": "Aucun signe signalé. Refaites votre contrôle chaque mois.",
       "some": "Vous avez signalé un ou plusieurs signes. Cela ne constitue pas un diagnostic, mais nous vous conseillons de consulter rapidement un professionnel de santé.",
       "find": "Trouver un centre"
     }

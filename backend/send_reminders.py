@@ -22,7 +22,7 @@ APPOINTMENT_NOTICE_DAYS = 3
 TEXTS = {
     "fr": {
         "subject": "Votre rappel RoseCheck",
-        "self_exam": "C'est le moment de votre rituel du mois. Prenez quelques minutes pour vous.",
+        "self_exam": "C'est le moment de votre petit contrôle du mois. Prenez quelques minutes pour vous.",
         "appointment": "Vous avez un rendez-vous prévu le {date}.",
         "button": "Ouvrir mes rappels",
         "footer": "Vous recevez ce message car vous avez activé les rappels par e-mail. "
@@ -30,7 +30,7 @@ TEXTS = {
     },
     "en": {
         "subject": "Your RoseCheck reminder",
-        "self_exam": "It's time for your monthly ritual. Take a few minutes for yourself.",
+        "self_exam": "It's time for your monthly check. Take a few minutes for yourself.",
         "appointment": "You have an appointment planned on {date}.",
         "button": "Open my reminders",
         "footer": "You are receiving this message because you turned on email reminders. "
@@ -38,7 +38,7 @@ TEXTS = {
     },
     "ar": {
         "subject": "تذكير من RoseCheck",
-        "self_exam": "حان وقت طقسك الشهري. خصصي بضع دقائق لنفسك.",
+        "self_exam": "حان وقت فحصك الشهري. خصصي بضع دقائق لنفسك.",
         "appointment": "لديك موعد مقرر بتاريخ {date}.",
         "button": "فتح تذكيراتي",
         "footer": "تصلك هذه الرسالة لأنك فعّلت التذكيرات عبر البريد الإلكتروني. "
