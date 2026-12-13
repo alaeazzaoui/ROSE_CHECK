@@ -4,6 +4,8 @@ Application web de sensibilisation au cancer du sein pour les femmes au Maroc, e
 
 RoseCheck guide pas à pas l'auto-palpation, rappelle le rituel mensuel et les rendez-vous, oriente vers les centres de dépistage et répond aux questions grâce à un assistant qui s'appuie **uniquement sur des documents médicaux validés** (RAG).
 
+**Essayer RoseCheck en ligne : https://rose-check-o56p.vercel.app**. Pour tester, créez un compte : un e-mail de validation vous est envoyé. Un problème ? Utilisez « Signaler un problème » dans l'application.
+
 > **RoseCheck ne pose aucun diagnostic** et ne remplace ni une consultation, ni un examen clinique, ni une mammographie. C'est un outil d'information et de prévention.
 
 ---
@@ -318,6 +320,13 @@ python list_reports.py --status <id> resolved   # new, in_progress ou resolved
 ## Déploiement
 
 Mise en ligne gratuite, sans carte bancaire : base **Neon** (PostgreSQL + pgvector), API sur **Vercel** (fonctions Python), interface sur **Vercel**, e-mails par **Brevo** (ou un relais Gmail en secours), rappels quotidiens par **GitHub Actions**. En production, les vecteurs de recherche sont calculés par l'API d'embeddings de **Gemini** (`gemini-embedding-2`) : BGE-M3 demande environ 3 Go de mémoire, que seules des offres payantes fournissent. Guide pas à pas : [docs/DEPLOIEMENT.md](docs/DEPLOIEMENT.md).
+
+| Partie | Hébergement | Adresse |
+|---|---|---|
+| Site (interface) | Vercel | https://rose-check-o56p.vercel.app |
+| API | Vercel | https://rose-check.vercel.app (état : [`/api/health`](https://rose-check.vercel.app/api/health)) |
+| Base de données | Neon | — |
+| Rappels quotidiens | GitHub Actions (08:00 UTC) | — |
 
 Fichiers concernés : `backend/deploy_db.py` (schéma + copie du corpus vers la production, sans données personnelles), `backend/embed_corpus.py` (vecteurs Gemini du corpus), `backend/calibrate_threshold.py` (seuil de similarité), `frontend/vercel.json`, `.github/workflows/rappels.yml`. Option modèle local : `backend/requirements-bge.txt`, `backend/Dockerfile`, `backend/deploy_cloudrun.py`.
 
