@@ -15,6 +15,7 @@ CREATE TABLE app.users (
   pseudo_id          text        NOT NULL UNIQUE,
   email_enc          bytea       NOT NULL,
   email_hash         bytea       NOT NULL UNIQUE,
+  first_name_enc     bytea,                           -- prénom facultatif, chiffré
   password_hash      text        NOT NULL,
   language           text        NOT NULL DEFAULT 'fr' CHECK (language IN ('fr', 'ar', 'en')),
   avatar             text,

@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   ShieldCheck, Mail, Lock, Eye, EyeOff, CheckCircle2, ArrowRight,
-  MailCheck,
+  MailCheck, UserRound,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
@@ -18,6 +18,7 @@ export default function Auth() {
   // Choix fait sur la page d'accueil. Arrivée ici par un autre chemin : pas de consentement, donc pas de rappels.
   const remindersOptIn = (useLocation().state as { reminders?: boolean } | null)?.reminders === true;
 
+  const [firstName, setFirstName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPw, setShowPw] = useState(false);
@@ -39,6 +40,7 @@ export default function Auth() {
     try {
       const lang = i18n.language.slice(0, 2);
       await api("/api/auth/register", {
+        first_name: firstName.trim() || null,
         email,
         password,
         age_band: ageBands[age],
@@ -100,6 +102,23 @@ export default function Auth() {
       </div>
 
       <section className="mt-5 rounded-3xl bg-white p-5 shadow-sm">
+        <label htmlFor="first-name" className="block text-sm font-medium text-gray-700">
+          {t("auth.firstName")} <span className="font-normal text-gray-400">{t("auth.optional")}</span>
+        </label>
+        <div className="relative mt-2 mb-4">
+          <UserRound className="absolute start-4 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
+          <input
+            id="first-name"
+            type="text"
+            autoComplete="given-name"
+            maxLength={50}
+            value={firstName}
+            onChange={(e) => setFirstName(e.target.value)}
+            placeholder={t("auth.firstNamePlaceholder")}
+            className={inputClass}
+          />
+        </div>
+
         <div className="flex items-center justify-between text-sm">
           <label className="font-medium text-gray-700">{t("auth.email")}</label>
           <span className="flex items-center gap-1 text-xs font-medium text-emerald-700">

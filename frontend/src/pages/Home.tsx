@@ -19,11 +19,15 @@ export default function Home() {
   const navigate = useNavigate();
   const lang = i18n.resolvedLanguage ?? "fr";
   const [avatar, setAvatar] = useState<string | null>(null);
+  const [firstName, setFirstName] = useState<string | null>(null);
   const [rem, setRem] = useState<RemindersOverview | null>(null);
 
   useEffect(() => {
-    api<{ avatar: string | null }>("/api/auth/me")
-      .then((me) => setAvatar(me.avatar))
+    api<{ avatar: string | null; first_name: string | null }>("/api/auth/me")
+      .then((me) => {
+        setAvatar(me.avatar);
+        setFirstName(me.first_name);
+      })
       .catch(() => setAvatar(null));
     api<RemindersOverview>("/api/reminders")
       .then(setRem)
@@ -81,8 +85,8 @@ export default function Home() {
       </div>
 
       <h1 className="mt-5 text-2xl font-bold text-gray-900 lg:mt-4 lg:text-3xl">
-        {t("home.hello").split(" ").slice(0, -1).join(" ")}{" "}
-        <span className="text-pink-600">{t("home.hello").split(" ").slice(-1)}</span> 👋
+        {t("home.hello")}
+        {firstName && <> <span className="text-pink-600">{firstName}</span></>} 👋
       </h1>
       <p className="mt-2 text-gray-600">{t("home.intro")}</p>
 

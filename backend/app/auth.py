@@ -22,8 +22,15 @@ router = APIRouter(prefix="/api/auth", tags=["auth"])
 bearer = HTTPBearer(auto_error=False)
 
 
+def clean_name(value: str | None) -> str | None:
+    """Prénom nettoyé : espaces superflus retirés, vide = aucun prénom."""
+    value = " ".join((value or "").split())
+    return value or None
+
+
 class RegisterIn(BaseModel):
     email: EmailStr
+    first_name: str | None = Field(default=None, max_length=50)
     password: str = Field(min_length=8, max_length=128)
     age_band: Literal["lt45", "45_49", "50_54", "55plus"] | None = None
     language: Literal["fr", "ar", "en"] = "fr"
@@ -42,6 +49,7 @@ class LoginIn(BaseModel):
 class ProfileIn(BaseModel):
     age_band: Literal["lt45", "45_49", "50_54", "55plus"]
     language: Literal["fr", "ar", "en"]
+    first_name: str | None = Field(default=None, max_length=50)
 
 
 class PasswordIn(BaseModel):
@@ -95,13 +103,15 @@ def send_verification(db, user_id, email: str):
 def register(data: RegisterIn, db=Depends(get_db)):
     user_id = str(uuid.uuid4())
     email = data.email.lower()
+    first_name = clean_name(data.first_name)
     row = db.execute(
         """INSERT INTO app.users
-             (id, pseudo_id, email_enc, email_hash, password_hash, age_band, language)
-           VALUES (%s, %s, %s, %s, %s, %s, %s)
+             (id, pseudo_id, email_enc, email_hash, first_name_enc, password_hash, age_band, language)
+           VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
            ON CONFLICT (email_hash) DO NOTHING
            RETURNING id""",
         (user_id, pseudo_id(user_id), encrypt(email), email_hash(email),
+         encrypt(first_name) if first_name else None,
          hash_password(data.password), data.age_band, data.language),
     ).fetchone()
     if row is None:
@@ -270,12 +280,14 @@ def optional_user_id(
 @router.get("/me")
 def me(user_id: str = Depends(current_user_id), db=Depends(get_db)):
     user = db.execute(
-        "SELECT email_enc, language, age_band, avatar FROM app.users WHERE id = %s", (user_id,)
+        "SELECT email_enc, first_name_enc, language, age_band, avatar FROM app.users WHERE id = %s",
+        (user_id,),
     ).fetchone()
     if user is None:
         raise api_error(404, "account_not_found", "Compte introuvable")
     return {
         "email": decrypt(bytes(user["email_enc"])),
+        "first_name": decrypt(bytes(user["first_name_enc"])) if user["first_name_enc"] else None,
         "language": user["language"],
         "age_band": user["age_band"],
         "avatar": user["avatar"],
@@ -284,9 +296,10 @@ def me(user_id: str = Depends(current_user_id), db=Depends(get_db)):
 
 @router.post("/me")
 def update_me(data: ProfileIn, user_id: str = Depends(current_user_id), db=Depends(get_db)):
+    first_name = clean_name(data.first_name)
     db.execute(
-        "UPDATE app.users SET age_band = %s, language = %s WHERE id = %s",
-        (data.age_band, data.language, user_id),
+        "UPDATE app.users SET age_band = %s, language = %s, first_name_enc = %s WHERE id = %s",
+        (data.age_band, data.language, encrypt(first_name) if first_name else None, user_id),
     )
     db.commit()
     return {"message": "Profil mis à jour"}
@@ -311,7 +324,7 @@ def change_password(data: PasswordIn, user_id: str = Depends(current_user_id), d
 def export_data(user_id: str = Depends(current_user_id), db=Depends(get_db)):
     """Toutes les données de la personne, déchiffrées. Volontairement exclus : mot de passe, jetons, sessions."""
     user = db.execute(
-        """SELECT email_enc, language, age_band, avatar, email_verified_at, last_login_at, created_at
+        """SELECT email_enc, first_name_enc, language, age_band, avatar, email_verified_at, last_login_at, created_at
            FROM app.users WHERE id = %s""",
         (user_id,),
     ).fetchone()
@@ -363,6 +376,7 @@ def export_data(user_id: str = Depends(current_user_id), db=Depends(get_db)):
         "exported_at": datetime.now(timezone.utc),
         "account": {
             "email": decrypt(bytes(user["email_enc"])),
+            "first_name": decrypt(bytes(user["first_name_enc"])) if user["first_name_enc"] else None,
             "language": user["language"],
             "age_band": user["age_band"],
             "avatar": user["avatar"],

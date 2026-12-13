@@ -50,7 +50,10 @@
     "edit": "Change Address",
     "hasAccount": "Already have an account?",
     "noAccount": "Don't have an account yet?",
-    "footer": "Morocco CNDP Compliance • End-to-End Encryption"
+    "footer": "Morocco CNDP Compliance • End-to-End Encryption",
+    "firstName": "First name",
+    "optional": "(optional)",
+    "firstNamePlaceholder": "Your first name"
   },
   "reset": {
     "title": "Forgot your password?",
@@ -254,7 +257,7 @@
     "brand": "RoseCheck",
     "brandSub": "Morocco Health",
     "badge": "Personal Space & Preventive Care",
-    "hello": "Hello Amina",
+    "hello": "Hello",
     "intro": "Your space for peace of mind and everyday health care.",
     "tag": "Solidarity & Support",
     "ritual": "This Month's Routine",

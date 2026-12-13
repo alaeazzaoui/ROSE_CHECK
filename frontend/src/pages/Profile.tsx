@@ -10,7 +10,7 @@ import LanguageSwitcher from "@/components/LanguageSwitcher";
 import BottomNav from "@/components/BottomNav";
 import { api } from "@/lib/api";
 
-type Me = { email: string; language: string; age_band: string | null; avatar: string | null };
+type Me = { email: string; first_name: string | null; language: string; age_band: string | null; avatar: string | null };
 type Exam = { id: string; exam_date: string; has_change: boolean };
 type Message = { ok: boolean; text: string } | null;
 
@@ -73,6 +73,7 @@ export default function Profile() {
   const fileRef = useRef<HTMLInputElement>(null);
   const [me, setMe] = useState<Me | null>(null);
   const [exams, setExams] = useState<Exam[]>([]);
+  const [firstName, setFirstName] = useState("");
   const [age, setAge] = useState("50_54");
   const [language, setLanguage] = useState("fr");
   const [currentPw, setCurrentPw] = useState("");
@@ -92,6 +93,7 @@ export default function Profile() {
       .then(([user, list]) => {
         setMe(user);
         setExams(list);
+        setFirstName(user.first_name ?? "");
         setAge(user.age_band ?? "50_54");
         setLanguage(user.language);
       })
@@ -127,7 +129,7 @@ export default function Profile() {
   const saveInfo = async () => {
     setInfoMsg(null);
     try {
-      await api("/api/auth/me", { age_band: age, language });
+      await api("/api/auth/me", { age_band: age, language, first_name: firstName.trim() || null });
       await i18n.changeLanguage(language);
       setInfoMsg({ ok: true, text: t("profile.infoSaved") });
     } catch (e) {
@@ -254,6 +256,17 @@ export default function Profile() {
           <h2 className="flex items-center gap-2 font-bold">
             <UserRound size={18} className="text-pink-500" /> {t("profile.infoTitle")}
           </h2>
+          <label htmlFor="profile-first-name" className="mt-4 block text-sm font-medium">{t("auth.firstName")}</label>
+          <input
+            id="profile-first-name"
+            type="text"
+            autoComplete="given-name"
+            maxLength={50}
+            value={firstName}
+            onChange={(e) => setFirstName(e.target.value)}
+            placeholder={t("auth.firstNamePlaceholder")}
+            className={field}
+          />
           <label className="mt-4 block text-sm font-medium">{t("profile.ageLabel")}</label>
           <select value={age} onChange={(e) => setAge(e.target.value)} className={field}>
             {ages.map((a) => (

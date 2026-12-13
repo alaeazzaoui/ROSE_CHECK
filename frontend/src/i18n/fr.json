@@ -50,7 +50,10 @@
     "edit": "Modifier l'adresse",
     "hasAccount": "Vous avez déjà un compte ?",
     "noAccount": "Pas encore de compte ?",
-    "footer": "Conformité CNDP Maroc • Chiffrement de bout en bout"
+    "footer": "Conformité CNDP Maroc • Chiffrement de bout en bout",
+    "firstName": "Prénom",
+    "optional": "(facultatif)",
+    "firstNamePlaceholder": "Votre prénom"
   },
   "reset": {
     "title": "Mot de passe oublié ?",
@@ -254,7 +257,7 @@
     "brand": "RoseCheck",
     "brandSub": "Maroc Santé",
     "badge": "Espace Personnel & Suivi de Prévention",
-    "hello": "Bonjour Amina",
+    "hello": "Bonjour",
     "intro": "Votre espace de sérénité pour prendre soin de votre santé au quotidien.",
     "tag": "Solidarité & Écoute",
     "ritual": "Rituel du mois",
