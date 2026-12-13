@@ -1,8 +1,7 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ReportProblemButton } from "@/components/ReportProblem";
 import {
-  LayoutGrid, Heart, MessageSquare, MapPin, UserRound, ChevronRight, PhoneCall, Bell, BookOpen,
+  LayoutGrid, Heart, MessageSquare, MapPin, UserRound, ChevronRight, PhoneCall, Bell, BookOpen, Flag,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
@@ -51,6 +50,7 @@ function Item({ to, icon: Icon, text, className = "" }: {
 
 export default function BottomNav() {
   const { t } = useTranslation();
+  const { pathname } = useLocation();
 
   return (
     <nav className="fixed bottom-0 left-1/2 z-50 flex w-full max-w-md -translate-x-1/2 justify-around border-t border-pink-100 bg-white/95 px-2 py-2 backdrop-blur lg:bottom-2 lg:left-2 lg:top-2 lg:w-56 lg:translate-x-0 lg:flex-col lg:justify-start lg:gap-1 lg:overflow-hidden lg:rounded-[1.75rem] lg:border-t-0 lg:bg-gradient-to-b lg:from-pink-700 lg:to-pink-900 lg:p-3 lg:shadow-2xl lg:shadow-pink-300/50 lg:rtl:left-auto lg:rtl:right-2">
@@ -65,7 +65,7 @@ export default function BottomNav() {
       </div>
 
       {/* Sur mobile, "contents" laisse les onglets directement dans la barre du bas. */}
-      <div className="contents lg:-mx-1 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col lg:gap-1 lg:overflow-y-auto lg:px-1">
+      <div className="contents lg:-mx-1 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col lg:gap-1 lg:overflow-y-auto lg:px-1 no-scrollbar">
         {items.map(({ to, icon, label, desktopOnly }) =>
           desktopOnly ? (
             <div key={to} className="hidden lg:block">
@@ -88,7 +88,16 @@ export default function BottomNav() {
             <bdi className="block text-sm font-bold">0800 00 24 24</bdi>
           </span>
         </a>
-        <ReportProblemButton className="flex w-full items-center gap-2 rounded-xl px-3 py-1.5 text-xs font-medium text-pink-100 transition hover:bg-white/10 hover:text-white" />
+        <NavLink
+          to={`/signaler?depuis=${encodeURIComponent(pathname)}`}
+          className={({ isActive }) =>
+            `flex w-full items-center gap-2 rounded-xl px-3 py-1.5 text-xs font-medium transition ${
+              isActive ? "bg-white text-pink-700" : "text-pink-100 hover:bg-white/10 hover:text-white"
+            }`
+          }
+        >
+          <Flag size={16} className="shrink-0" /> {t("report.open")}
+        </NavLink>
         <Item to="/profil" icon={UserRound} text={t("profile.title")} />
       </div>
     </nav>

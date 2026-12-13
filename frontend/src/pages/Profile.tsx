@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ReportProblemButton } from "@/components/ReportProblem";
+import { ReportProblemLink } from "@/components/ReportProblem";
 import {
   ArrowLeft, BookOpen, Camera, ClipboardCheck, Download, Lock, LogOut, Mail, Trash2, UserRound,
 } from "lucide-react";
@@ -325,7 +325,7 @@ export default function Profile() {
         <LogOut size={16} /> {t("profile.logout")}
       </button>
 
-      <ReportProblemButton className="mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-2xl text-sm font-medium text-gray-600 hover:bg-pink-50 hover:text-pink-700" />
+      <ReportProblemLink className="mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-2xl text-sm font-medium text-gray-600 hover:bg-pink-50 hover:text-pink-700" />
 
       <section className="mt-5 rounded-3xl border border-pink-100 bg-white p-5 shadow-md shadow-pink-100">
         <h2 className="flex items-center gap-2 font-bold">

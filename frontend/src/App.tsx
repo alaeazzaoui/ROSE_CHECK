@@ -14,6 +14,7 @@ import Profile from "@/pages/Profile";
 import Chat from "@/pages/Chat";
 import Reminders from "@/pages/Reminders";
 import Journal from "@/pages/Journal";
+import Report from "@/pages/Report";
 
 const AppLayout = () => (
   <div className="min-h-screen lg:ps-60">
@@ -40,6 +41,8 @@ export default function App() {
           {/* Ouvertes aux visiteuses */}
           <Route path="/depistage" element={<Exam />} />
           <Route path="/centres" element={<Centres />} />
+          {/* Ouverte sans compte : on peut signaler un problème de connexion. */}
+          <Route path="/signaler" element={<Report />} />
 
           {/* Réservées aux comptes */}
           <Route element={<RequireAuth />}>

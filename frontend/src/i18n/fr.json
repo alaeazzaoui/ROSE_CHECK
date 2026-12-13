@@ -439,6 +439,8 @@
     "send": "Envoyer",
     "sentTitle": "Merci !",
     "sentText": "Votre signalement a bien été envoyé. Il nous aide à améliorer RoseCheck.",
-    "flagAnswer": "Signaler cette réponse"
+    "flagAnswer": "Signaler cette réponse",
+    "back": "Retour",
+    "subtitle": "Décrivez ce qui ne va pas : nous lisons chaque signalement."
   }
 }

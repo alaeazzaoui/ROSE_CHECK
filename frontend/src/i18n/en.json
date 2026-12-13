@@ -439,6 +439,8 @@
     "send": "Send",
     "sentTitle": "Thank you!",
     "sentText": "Your report has been sent. It helps us improve RoseCheck.",
-    "flagAnswer": "Report this answer"
+    "flagAnswer": "Report this answer",
+    "back": "Back",
+    "subtitle": "Tell us what went wrong: we read every report."
   }
 }

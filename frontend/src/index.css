@@ -136,3 +136,11 @@ body {
     @apply font-sans;
   }
 }
+
+/* Zone défilable sans barre visible (menu latéral) : la molette et le doigt continuent de fonctionner. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
