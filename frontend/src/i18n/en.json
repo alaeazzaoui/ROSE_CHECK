@@ -295,7 +295,11 @@
     "chat": "AI Assistant",
     "centers": "Centers & Appointments",
     "reminders": "Reminders",
-    "journal": "Journal"
+    "journal": "Journal",
+    "more": "More",
+    "examShort": "Self-exam",
+    "chatShort": "Assistant",
+    "centersShort": "Centers"
   },
   "exam": {
     "badge": "Prevention Routine • Step {{n}} of 4",

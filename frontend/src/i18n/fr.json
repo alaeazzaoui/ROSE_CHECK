@@ -295,7 +295,11 @@
     "chat": "Assistant IA",
     "centers": "Centres & RDV",
     "reminders": "Rappels",
-    "journal": "Journal"
+    "journal": "Journal",
+    "more": "Plus",
+    "examShort": "Palpation",
+    "chatShort": "Assistant",
+    "centersShort": "Centres"
   },
   "exam": {
     "badge": "Rituel de Prévention • Étape {{n}} sur 4",
