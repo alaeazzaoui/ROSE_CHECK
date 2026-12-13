@@ -4,6 +4,7 @@
 # À activer une fois la production en place (voir docs/DEPLOIEMENT.md) :
 #   Settings > Secrets and variables > Actions
 #   - Secrets   : DATABASE_URL, JWT_SECRET, HMAC_SECRET, ENC_KEY, BREVO_API_KEY, SMTP_FROM
+#                 (ou MAIL_RELAY_URL, MAIL_RELAY_SECRET pour le relais Gmail)
 #   - Variables : API_URL, FRONT_URL, REMINDERS_ENABLED = true
 name: Rappels quotidiens
 
@@ -45,6 +46,8 @@ jobs:
           ENC_KEY: ${{ secrets.ENC_KEY }}
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
           SMTP_FROM: ${{ secrets.SMTP_FROM }}
+          MAIL_RELAY_URL: ${{ secrets.MAIL_RELAY_URL }}
+          MAIL_RELAY_SECRET: ${{ secrets.MAIL_RELAY_SECRET }}
           API_URL: ${{ vars.API_URL }}
           FRONT_URL: ${{ vars.FRONT_URL }}
         run: python send_reminders.py ${{ inputs.dry_run && '--dry-run' || '' }}

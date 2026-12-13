@@ -314,7 +314,7 @@ python list_reports.py --status <id> resolved   # new, in_progress ou resolved
 
 ## Déploiement
 
-Mise en ligne gratuite : base **Neon** (PostgreSQL + pgvector), API sur **Hugging Face Spaces** (Docker, 16 Go de RAM pour le modèle BGE-M3), interface sur **Vercel**, e-mails par **Brevo**, rappels quotidiens par **GitHub Actions**. Guide pas à pas : [docs/DEPLOIEMENT.md](docs/DEPLOIEMENT.md).
+Mise en ligne gratuite : base **Neon** (PostgreSQL + pgvector), API sur **Hugging Face Spaces** (Docker, 16 Go de RAM pour le modèle BGE-M3), interface sur **Vercel**, e-mails par **Brevo** (ou un relais Gmail en secours), rappels quotidiens par **GitHub Actions**. Guide pas à pas : [docs/DEPLOIEMENT.md](docs/DEPLOIEMENT.md).
 
 Fichiers concernés : `backend/Dockerfile`, `backend/README.md` (configuration du Space), `backend/deploy_db.py` (schéma + copie du corpus vers la production, sans données personnelles), `frontend/vercel.json`, `.github/workflows/rappels.yml`.
 

@@ -1,10 +1,12 @@
 """Envoi des e-mails (validation, mot de passe oublié, rappels).
 
-Deux moyens, au choix par variables d'environnement :
-- BREVO_API_KEY : API HTTP de Brevo (port 443). À utiliser en production : les hébergeurs gratuits
-  (dont Hugging Face Spaces) bloquent les ports SMTP sortants.
+Trois moyens, au choix par variables d'environnement (dans cet ordre de priorité) :
+- MAIL_RELAY_URL + MAIL_RELAY_SECRET : relais Google Apps Script (docs/relais-gmail.gs), qui envoie
+  depuis le compte Gmail de l'équipe (secours si Brevo n'est pas disponible).
+- BREVO_API_KEY : API HTTP de Brevo, solution retenue en production.
+Les deux passent par HTTPS (port 443) : les hébergeurs gratuits (dont Hugging Face Spaces) bloquent SMTP.
 - SMTP_HOST / SMTP_USER / SMTP_PASSWORD : serveur SMTP classique (pratique en local).
-Sans aucun des deux, rien n'est envoyé : l'appelant affiche alors le lien dans le terminal."""
+Sans aucun des trois, rien n'est envoyé : l'appelant affiche alors le lien dans le terminal."""
 import json
 import os
 import smtplib
@@ -22,9 +24,34 @@ BREVO_URL = "https://api.brevo.com/v3/smtp/email"
 
 
 def send_email(to: str, subject: str, text: str, html: str | None = None) -> bool:
+    if os.getenv("MAIL_RELAY_URL"):
+        return _send_relay(to, subject, text, html)
     if os.getenv("BREVO_API_KEY"):
         return _send_brevo(to, subject, text, html)
     return _send_smtp(to, subject, text, html)
+
+
+def _send_relay(to: str, subject: str, text: str, html: str | None) -> bool:
+    secret = os.getenv("MAIL_RELAY_SECRET", "")
+    if not secret:
+        print("Échec d'envoi de l'e-mail : MAIL_RELAY_SECRET manquant", flush=True)
+        return False
+    payload = {"secret": secret, "to": to, "subject": subject, "text": text, "html": html or ""}
+    req = urllib.request.Request(
+        os.environ["MAIL_RELAY_URL"], json.dumps(payload).encode(), {"Content-Type": "application/json"}
+    )
+    try:
+        # Apps Script exécute l'envoi pendant le POST, puis redirige vers sa réponse (« ok » ou « error: … »),
+        # que urllib suit automatiquement.
+        with urllib.request.urlopen(req, timeout=30) as r:
+            answer = r.read().decode("utf-8", "replace").strip()
+    except Exception as e:
+        print(f"Échec d'envoi de l'e-mail (relais) : {e}", flush=True)
+        return False
+    if answer != "ok":
+        print(f"Échec d'envoi de l'e-mail (relais) : {answer[:200]}", flush=True)
+        return False
+    return True
 
 
 def _send_brevo(to: str, subject: str, text: str, html: str | None) -> bool:

@@ -7,13 +7,15 @@ Mise en ligne gratuite, en trois services :
 | Base de données (PostgreSQL + pgvector) | [Neon](https://neon.tech) | 0,5 Go | `postgresql://…neon.tech/neondb` |
 | API (FastAPI + modèle BGE-M3) | [Hugging Face Spaces](https://huggingface.co/spaces) (Docker) | 2 vCPU, 16 Go de RAM | `https://<compte>-rosecheck-api.hf.space` |
 | Interface (React) | [Vercel](https://vercel.com) | illimitée pour un projet personnel | `https://<projet>.vercel.app` |
-| E-mails | [Brevo](https://www.brevo.com) (API HTTP) | 300 e-mails / jour | |
+| E-mails | [Brevo](https://www.brevo.com) (API HTTP) ; secours : relais Gmail (Apps Script) | 300 e-mails / jour | |
 | Rappels quotidiens | GitHub Actions | | |
 
 **Pourquoi ces choix.** Le modèle d'embeddings BGE-M3 demande environ 3 Go de mémoire : les offres gratuites
 habituelles pour une API (512 Mo) ne suffisent pas, alors qu'un Space Hugging Face en offre 16. Neon fournit
 PostgreSQL avec l'extension pgvector. Hugging Face bloque les ports SMTP sortants : les e-mails passent donc
-par l'API HTTP de Brevo (`app/mailer.py`).
+par HTTPS : l'API de Brevo (`app/mailer.py`), ou à défaut un petit script Google Apps Script qui envoie
+depuis le compte Gmail de l'équipe (`docs/relais-gmail.gs`). Si `MAIL_RELAY_URL` est rempli, le relais
+est utilisé en priorité ; sinon, Brevo.
 
 **Limites à connaître.** Un Space gratuit se met en veille après 48 h sans visite : la première visite le
 réveille en 1 à 2 minutes (le workflow des rappels le réveille chaque jour). Le quota gratuit de Gemini limite
@@ -50,11 +52,35 @@ les données déjà enregistrées deviendraient illisibles.
    12 réponses prédéfinies, les centres et les unités mobiles. Il ne copie **aucun compte ni donnée
    personnelle**. On peut le relancer sans risque.
 
-## 2. E-mails : Brevo
+## 2. E-mails
 
-1. Créez un compte sur brevo.com.
-2. *Senders, Domains & Dedicated IPs* > *Senders* : ajoutez et validez l'adresse d'expédition.
-3. *SMTP & API* > *API Keys* : créez une clé et notez-la (`BREVO_API_KEY`).
+### Option retenue : Brevo
+
+1. Créez un compte sur brevo.com (plan gratuit). L'activation peut demander une vérification par téléphone.
+2. *Expéditeurs, domaine, IP* > *Expéditeurs* : ajoutez et validez l'adresse d'expédition.
+3. *SMTP et API* > *Clés API* > *Générer une nouvelle clé API* (accès complet, ou au moins l'envoi d'e-mails
+   transactionnels). Copiez la clé entière (environ 90 caractères, elle n'est affichée qu'une fois) dans
+   `BREVO_API_KEY`, et l'expéditeur validé dans `SMTP_FROM` (`RoseCheck <adresse@...>`).
+4. Sans domaine à vous, les e-mails envoyés « au nom » d'une adresse Gmail peuvent arriver en spam.
+
+### Secours : relais Gmail (Google Apps Script)
+
+À utiliser si Brevo n'est pas disponible. Laissez `MAIL_RELAY_URL` vide si vous utilisez Brevo.
+
+1. Avec le compte Gmail qui enverra les e-mails, ouvrez https://script.google.com > **Nouveau projet**.
+   Renommez-le `RoseCheck e-mails`.
+2. Remplacez le contenu de `Code.gs` par celui de [`docs/relais-gmail.gs`](relais-gmail.gs). Enregistrez.
+3. **Paramètres du projet** (roue dentée) > **Propriétés du script** > *Ajouter* :
+   nom `RELAY_SECRET`, valeur = `MAIL_RELAY_SECRET` de `backend/.env.production` (secret long et aléatoire).
+4. Revenez à l'éditeur, choisissez la fonction `autoriser` dans la liste, cliquez **Exécuter** et acceptez
+   les autorisations (« Google n'a pas validé cette application » > *Paramètres avancés* > *Accéder à
+   RoseCheck e-mails* : normal, c'est votre propre script).
+5. **Déployer** > **Nouveau déploiement** > type **Application Web** :
+   *Exécuter en tant que* : **Moi** ; *Qui a accès* : **Tout le monde**. Déployez, puis copiez l'URL
+   (`https://script.google.com/macros/s/…/exec`) dans `MAIL_RELAY_URL` de `backend/.env.production`.
+   « Tout le monde » est nécessaire pour que l'API puisse l'appeler ; sans le secret, le script refuse d'envoyer.
+6. Si vous modifiez le script plus tard : *Déployer* > *Gérer les déploiements* > modifier > *Nouvelle version*
+   (l'URL ne change pas).
 
 ## 3. API : Hugging Face Spaces
 
@@ -72,6 +98,7 @@ les données déjà enregistrées deviendraient illisibles.
    | Secret | `GEMINI_API_KEY` | votre clé Gemini |
    | Secret | `BREVO_API_KEY` | étape 2 |
    | Variable | `SMTP_FROM` | `RoseCheck <adresse-validee@...>` |
+   | Secret | `MAIL_RELAY_URL`, `MAIL_RELAY_SECRET` | seulement si vous utilisez le relais Gmail |
    | Variable | `API_URL` | `https://<compte>-rosecheck-api.hf.space` |
    | Variable | `FRONT_URL` | `https://<projet>.vercel.app` (étape 4) |
    | Variable | `LLM_PROVIDER` | `gemini` |
@@ -110,7 +137,7 @@ les données déjà enregistrées deviendraient illisibles.
 Sur GitHub, dans le dépôt : *Settings* > *Secrets and variables* > *Actions*.
 
 - **Secrets** : `DATABASE_URL`, `JWT_SECRET`, `HMAC_SECRET`, `ENC_KEY`, `BREVO_API_KEY`, `SMTP_FROM`
-  (mêmes valeurs que sur le Space).
+  (mêmes valeurs que sur le Space ; ou `MAIL_RELAY_URL` et `MAIL_RELAY_SECRET` pour le relais Gmail).
 - **Variables** : `API_URL`, `FRONT_URL`, et `REMINDERS_ENABLED` = `true`.
 
 Le workflow `.github/workflows/rappels.yml` s'exécute chaque jour à 9 h (heure du Maroc). Pour l'essayer :
