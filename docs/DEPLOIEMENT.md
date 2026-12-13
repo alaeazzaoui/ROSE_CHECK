@@ -5,7 +5,7 @@ Mise en ligne gratuite et **sans carte bancaire** :
 | Partie | Service | Offre gratuite | Adresse obtenue |
 |---|---|---|---|
 | Base de données (PostgreSQL + pgvector) | [Neon](https://neon.tech) | 0,5 Go | `postgresql://…neon.tech/neondb` |
-| API (FastAPI) | [Vercel](https://vercel.com) (fonctions Python) | 2 Go, 300 s max par requête | `https://rosecheck-api.vercel.app` |
+| API (FastAPI) | [Vercel](https://vercel.com) (fonctions Python) | 2 Go, 300 s max par requête | `https://rose-check.vercel.app` |
 | Embeddings (recherche RAG) | API Gemini (`gemini-embedding-2`) | quota gratuit par minute | |
 | Interface (React) | [Vercel](https://vercel.com) | illimitée pour un projet personnel | `https://<projet>.vercel.app` |
 | E-mails | [Brevo](https://www.brevo.com) (API HTTP) ; secours : relais Gmail (Apps Script) | 300 e-mails / jour | |
@@ -103,7 +103,7 @@ les données déjà enregistrées deviendraient illisibles.
 3. **Environment Variables** : collez le contenu de `backend/.env.vercel` (fichier local, jamais versionné :
    `EMBEDDING_PROVIDER`, `LLM_*`, `DATABASE_URL`, `JWT_SECRET`, `HMAC_SECRET`, `ENC_KEY`, `GEMINI_API_KEY`,
    `BREVO_API_KEY`, `SMTP_FROM`, `REPORTS_EMAIL`). Ajoutez `FRONT_URL` après l'étape 4.
-4. **Deploy**, puis vérifiez `https://rosecheck-api.vercel.app/api/health` → `{"status":"ok","database":"ok"}`.
+4. **Deploy**, puis vérifiez `https://rose-check.vercel.app/api/health` → `{"status":"ok","database":"ok"}`.
    `API_URL` est déduite de l'adresse de production fournie par Vercel.
 
 Alternative : `render.yaml` décrit le même service pour Render (offre gratuite, si votre compte n'exige pas
@@ -113,7 +113,7 @@ de carte).
 
 1. Créez un compte sur vercel.com avec GitHub, puis **Add New** > **Project** > importez le dépôt `ROSE_CHECK`.
 2. *Root Directory* : `frontend`. Framework : Vite (détecté).
-3. *Project Name* : `rosecheck`. *Environment Variables* : `VITE_API_URL` = `https://rosecheck-api.vercel.app`.
+3. *Project Name* : `rosecheck`. *Environment Variables* : `VITE_API_URL` = `https://rose-check.vercel.app`.
 4. **Deploy**. `frontend/vercel.json` renvoie toutes les adresses vers l'application (sinon, recharger
    `/chat` donnerait une erreur 404).
 5. Si l'adresse obtenue diffère de celle indiquée dans `FRONT_URL` (étape 3), corrigez la variable sur
@@ -135,7 +135,7 @@ workflow* les relance.
 
 ## 6. Vérifications
 
-1. `https://rosecheck-api.vercel.app/api/health` répond `ok`.
+1. `https://rose-check.vercel.app/api/health` répond `ok`.
 2. Sur l'interface : inscription → e-mail de validation reçu → connexion.
 3. Assistant : « Comment faire l'autopalpation ? » donne une réponse avec sources, puis « Et à quel moment
    du cycle ? » (question de suite).
