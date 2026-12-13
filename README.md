@@ -317,9 +317,9 @@ python list_reports.py --status <id> resolved   # new, in_progress ou resolved
 
 ## Déploiement
 
-Mise en ligne gratuite, sans carte bancaire : base **Neon** (PostgreSQL + pgvector), API sur **Render**, interface sur **Vercel**, e-mails par **Brevo** (ou un relais Gmail en secours), rappels quotidiens par **GitHub Actions**. En production, les vecteurs de recherche sont calculés par l'API d'embeddings de **Gemini** (`gemini-embedding-2`) : BGE-M3 demande environ 3 Go de mémoire, que seules des offres payantes fournissent. Guide pas à pas : [docs/DEPLOIEMENT.md](docs/DEPLOIEMENT.md).
+Mise en ligne gratuite, sans carte bancaire : base **Neon** (PostgreSQL + pgvector), API sur **Vercel** (fonctions Python), interface sur **Vercel**, e-mails par **Brevo** (ou un relais Gmail en secours), rappels quotidiens par **GitHub Actions**. En production, les vecteurs de recherche sont calculés par l'API d'embeddings de **Gemini** (`gemini-embedding-2`) : BGE-M3 demande environ 3 Go de mémoire, que seules des offres payantes fournissent. Guide pas à pas : [docs/DEPLOIEMENT.md](docs/DEPLOIEMENT.md).
 
-Fichiers concernés : `render.yaml`, `backend/deploy_db.py` (schéma + copie du corpus vers la production, sans données personnelles), `backend/embed_corpus.py` (vecteurs Gemini du corpus), `backend/calibrate_threshold.py` (seuil de similarité), `frontend/vercel.json`, `.github/workflows/rappels.yml`. Option modèle local : `backend/requirements-bge.txt`, `backend/Dockerfile`, `backend/deploy_cloudrun.py`.
+Fichiers concernés : `backend/deploy_db.py` (schéma + copie du corpus vers la production, sans données personnelles), `backend/embed_corpus.py` (vecteurs Gemini du corpus), `backend/calibrate_threshold.py` (seuil de similarité), `frontend/vercel.json`, `.github/workflows/rappels.yml`. Option modèle local : `backend/requirements-bge.txt`, `backend/Dockerfile`, `backend/deploy_cloudrun.py`.
 
 ## API
 

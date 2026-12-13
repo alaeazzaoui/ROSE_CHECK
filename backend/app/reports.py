@@ -12,7 +12,7 @@ from fastapi import APIRouter, BackgroundTasks, Depends, Request
 from pydantic import BaseModel, Field, field_validator
 
 from app.auth import optional_user_id
-from app.config import REPORTS_EMAILS
+from app.config import ON_VERCEL, REPORTS_EMAILS
 from app.database import get_db
 from app.errors import api_error
 from app.mailer import send_email
@@ -21,10 +21,22 @@ from app.security import encrypt
 router = APIRouter(prefix="/api/reports", tags=["reports"])
 
 # Limite simple contre les envois en rafale : 5 signalements par adresse IP et par 10 minutes.
-# En mémoire (un seul processus) : suffisant pour ce projet, à remplacer par Redis si plusieurs instances.
+# En mémoire : suffisant pour ce projet. Sur Vercel, chaque instance a sa propre mémoire : la limite reste
+# indicative (une base partagée ou Redis la rendrait stricte).
 MAX_REPORTS = 5
 WINDOW_S = 600
 _recent: dict[str, deque] = defaultdict(deque)
+
+
+def client_ip(request: Request) -> str:
+    """Adresse IP de la personne. Sur Vercel, l'API est derrière le proxy de Vercel, qui écrit l'adresse réelle
+    dans X-Forwarded-For (et remplace toute valeur envoyée par le navigateur). Ailleurs, uvicorn s'en charge
+    (--proxy-headers) ; en local, l'en-tête n'est pas pris en compte, car n'importe qui pourrait l'inventer."""
+    if ON_VERCEL:
+        forwarded = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+        if forwarded:
+            return forwarded
+    return request.client.host if request.client else "inconnu"
 
 
 def _rate_limited(key: str) -> bool:
@@ -96,8 +108,7 @@ def create_report(
     user_id: str | None = Depends(optional_user_id),
     db=Depends(get_db),
 ):
-    client = request.client.host if request.client else "inconnu"
-    if _rate_limited(user_id or client):
+    if _rate_limited(user_id or client_ip(request)):
         raise api_error(429, "too_many_reports", "Trop de signalements, réessayez plus tard")
 
     interaction_id, answer = None, None
@@ -126,5 +137,9 @@ def create_report(
     ).fetchone()
     db.commit()
     if REPORTS_EMAILS:
-        background.add_task(notify_team, str(row["id"]), data, user_id is not None, answer)
+        if ON_VERCEL:
+            # Rien ne garantit qu'une fonction Vercel continue après la réponse : on envoie avant de répondre.
+            notify_team(str(row["id"]), data, user_id is not None, answer)
+        else:
+            background.add_task(notify_team, str(row["id"]), data, user_id is not None, answer)
     return {"id": str(row["id"]), "message": "Merci, votre signalement a bien été envoyé"}

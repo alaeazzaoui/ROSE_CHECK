@@ -16,8 +16,14 @@ def _url(name: str, default: str) -> str:
 
 
 # Adresse de l'API, utilisée dans les liens de validation d'e-mail.
-# Sur Render, RENDER_EXTERNAL_URL (fourni automatiquement) donne l'adresse publique du service.
-API_URL = _url("API_URL", os.getenv("RENDER_EXTERNAL_URL") or "http://localhost:8000")
+# Sur Vercel (VERCEL=1), l'API tourne en fonctions serverless : adresse publique fournie par
+# VERCEL_PROJECT_PRODUCTION_URL (sans « https:// »). Sur Render : RENDER_EXTERNAL_URL.
+ON_VERCEL = os.getenv("VERCEL") == "1"
+_vercel_url = os.getenv("VERCEL_PROJECT_PRODUCTION_URL")
+API_URL = _url(
+    "API_URL",
+    (f"https://{_vercel_url}" if _vercel_url else None) or os.getenv("RENDER_EXTERNAL_URL") or "http://localhost:8000",
+)
 # Adresse du site (frontend), utilisée dans les liens des e-mails et les redirections.
 FRONT_URL = _url("FRONT_URL", "http://localhost:5173")
 # Sites autorisés à appeler l'API depuis un navigateur (séparés par des virgules).
