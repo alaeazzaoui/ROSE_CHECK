@@ -20,6 +20,7 @@ RoseCheck guide pas à pas l'auto-palpation, rappelle le rituel mensuel et les r
 - [Rappels par e-mail](#rappels-par-e-mail)
 - [Évaluation de l'assistant](#évaluation-de-lassistant)
 - [Signalements de problèmes](#signalements-de-problèmes)
+- [Déploiement](#déploiement)
 - [API](#api)
 - [Sécurité et confidentialité](#sécurité-et-confidentialité)
 - [Limites connues](#limites-connues)
@@ -310,6 +311,12 @@ python list_reports.py                          # signalements non résolus
 python list_reports.py --all                    # tous
 python list_reports.py --status <id> resolved   # new, in_progress ou resolved
 ```
+
+## Déploiement
+
+Mise en ligne gratuite : base **Neon** (PostgreSQL + pgvector), API sur **Hugging Face Spaces** (Docker, 16 Go de RAM pour le modèle BGE-M3), interface sur **Vercel**, e-mails par **Brevo**, rappels quotidiens par **GitHub Actions**. Guide pas à pas : [docs/DEPLOIEMENT.md](docs/DEPLOIEMENT.md).
+
+Fichiers concernés : `backend/Dockerfile`, `backend/README.md` (configuration du Space), `backend/deploy_db.py` (schéma + copie du corpus vers la production, sans données personnelles), `frontend/vercel.json`, `.github/workflows/rappels.yml`.
 
 ## API
 

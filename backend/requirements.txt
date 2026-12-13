@@ -1,9 +1,11 @@
-fastapi
-uvicorn[standard]
-psycopg[binary]
-python-dotenv
-pydantic[email]
-argon2-cffi
-pyjwt
-cryptography
-sentence-transformers
+# Versions figées : celles testées en local (Python 3.14). torch est installé à part, en version CPU
+# (voir Dockerfile ; en local : pip install torch --index-url https://download.pytorch.org/whl/cpu).
+fastapi==0.165.2
+uvicorn[standard]==0.55.0
+psycopg[binary]==3.3.9
+python-dotenv==1.2.4
+pydantic[email]==2.14.4
+argon2-cffi==25.1.0
+pyjwt==2.15.1
+cryptography==51.0.1
+sentence-transformers==6.3.0

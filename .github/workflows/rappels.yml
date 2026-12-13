@@ -1,0 +1,50 @@
+# Rappels par e-mail, chaque jour à 9 h (heure du Maroc, UTC+1), sur la base de production.
+# Réveille aussi l'API (Hugging Face met un Space en veille après 48 h sans visite).
+#
+# À activer une fois la production en place (voir docs/DEPLOIEMENT.md) :
+#   Settings > Secrets and variables > Actions
+#   - Secrets   : DATABASE_URL, JWT_SECRET, HMAC_SECRET, ENC_KEY, BREVO_API_KEY, SMTP_FROM
+#   - Variables : API_URL, FRONT_URL, REMINDERS_ENABLED = true
+name: Rappels quotidiens
+
+on:
+  schedule:
+    - cron: "0 8 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Simulation (n'envoie rien)"
+        type: boolean
+        default: true
+
+jobs:
+  rappels:
+    if: vars.REMINDERS_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Réveiller l'API
+        run: curl -fsS --max-time 180 "${{ vars.API_URL }}/api/health" || echo "API injoignable (non bloquant)"
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      # Pas besoin du modèle d'embeddings pour les rappels : seulement la base, le chiffrement et l'envoi.
+      - name: Dépendances
+        run: pip install "psycopg[binary]==3.3.9" python-dotenv==1.2.4 argon2-cffi==25.1.0 pyjwt==2.15.1 cryptography==51.0.1
+
+      - name: Envoi des rappels
+        working-directory: backend
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+          HMAC_SECRET: ${{ secrets.HMAC_SECRET }}
+          ENC_KEY: ${{ secrets.ENC_KEY }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          SMTP_FROM: ${{ secrets.SMTP_FROM }}
+          API_URL: ${{ vars.API_URL }}
+          FRONT_URL: ${{ vars.FRONT_URL }}
+        run: python send_reminders.py ${{ inputs.dry_run && '--dry-run' || '' }}

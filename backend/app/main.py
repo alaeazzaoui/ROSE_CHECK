@@ -1,3 +1,6 @@
+import threading
+from contextlib import asynccontextmanager
+
 from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -12,7 +15,17 @@ from app.journal import router as journal_router
 from app.reports import router as reports_router
 from app.reminders import router as reminders_router
 
-app = FastAPI(title="RoseCheck API")
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    # Le modèle d'embeddings est chargé en arrière-plan dès le démarrage : la première question
+    # après un réveil du serveur n'attend pas ce chargement (5 à 15 s).
+    from app.rag import get_model
+
+    threading.Thread(target=get_model, daemon=True).start()
+    yield
+
+
+app = FastAPI(title="RoseCheck API", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
