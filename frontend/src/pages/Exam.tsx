@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
-  Heart, Eye, Flower2, Sun, Clock, CircleDot, Dot, Droplet, Triangle,
+  Eye, Flower2, Sun, Clock, CircleDot, Dot, Droplet, Triangle,
   Volume2, VolumeX, ArrowRight, ArrowLeft, CheckCircle2, AlertTriangle,
 } from "lucide-react";
+import Logo from "@/components/Logo";
 import { Button } from "@/components/ui/button";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import BottomNav from "@/components/BottomNav";
@@ -82,7 +83,7 @@ export default function Exam() {
       <header className="flex items-center justify-between lg:justify-end">
         <div className="flex items-center gap-3 lg:hidden">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-pink-100 text-pink-600">
-            <Heart size={22} />
+            <Logo size={28} />
           </div>
           <div className="leading-tight">
             <p className="font-bold">RoseCheck</p>

@@ -1,6 +1,7 @@
 import { Outlet, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Heart, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
+import Logo from "@/components/Logo";
 import { ReportProblemLink } from "@/components/ReportProblem";
 import Signature from "@/components/Signature";
 
@@ -31,7 +32,7 @@ export default function PublicLayout() {
           <div className="relative flex h-full flex-col justify-between p-10 text-white xl:p-14">
             <div className="flex items-center gap-3">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-pink-600 shadow-lg">
-                <Heart size={24} fill="currentColor" />
+                <Logo size={30} />
               </div>
               <span className="text-xl font-bold tracking-wide">RoseCheck</span>
             </div>

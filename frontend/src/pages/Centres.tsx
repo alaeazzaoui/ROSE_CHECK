@@ -2,9 +2,10 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
-  Heart, Search, Navigation, List, Map as MapIcon, BriefcaseMedical, Maximize,
+  Search, Navigation, List, Map as MapIcon, BriefcaseMedical, Maximize,
   Clock, MapPin, Calendar, Phone, CornerUpRight, ShieldCheck, CalendarPlus, ChevronDown,
 } from "lucide-react";
+import Logo from "@/components/Logo";
 import { Button } from "@/components/ui/button";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import BottomNav from "@/components/BottomNav";
@@ -119,7 +120,7 @@ export default function Centres() {
       <header className="flex items-center justify-between border-b border-pink-100 bg-white px-5 py-3 lg:hidden">
         <div className="flex items-center gap-3">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-pink-100 text-pink-600">
-            <Heart size={22} />
+            <Logo size={28} />
           </div>
           <span className="text-lg font-bold">RoseCheck</span>
         </div>

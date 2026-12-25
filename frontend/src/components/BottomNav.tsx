@@ -2,10 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
-  LayoutGrid, Heart, MessageSquare, MapPin, UserRound, ChevronRight, PhoneCall, Bell, BookOpen, Flag,
+  Heart, LayoutGrid, MessageSquare, MapPin, UserRound, ChevronRight, PhoneCall, Bell, BookOpen, Flag,
   MoreHorizontal,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import Logo from "@/components/Logo";
 
 // short : libellé court affiché dans la barre du bas sur mobile (place limitée).
 const items = [
@@ -135,7 +136,7 @@ export default function BottomNav() {
     <nav className="fixed bottom-0 left-1/2 z-50 flex w-full max-w-md -translate-x-1/2 justify-around border-t border-pink-100 bg-white/95 px-2 py-2 backdrop-blur lg:bottom-2 lg:left-2 lg:top-2 lg:w-56 lg:translate-x-0 lg:flex-col lg:justify-start lg:gap-1 lg:overflow-hidden lg:rounded-[1.75rem] lg:border-t-0 lg:bg-gradient-to-b lg:from-pink-700 lg:to-pink-900 lg:p-3 lg:shadow-2xl lg:shadow-pink-300/50 lg:rtl:left-auto lg:rtl:right-2">
       <div className="mb-1 hidden shrink-0 items-center gap-3 border-b border-white/15 pb-3 pt-1 lg:flex">
         <div className="flex h-11 w-11 shrink-0 rotate-3 items-center justify-center rounded-2xl bg-white text-pink-600 shadow-lg">
-          <Heart size={24} fill="currentColor" />
+          <Logo size={30} />
         </div>
         <div className="leading-tight">
           <span className="block text-lg font-bold tracking-wide text-white">RoseCheck</span>

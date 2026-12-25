@@ -2,9 +2,10 @@ import { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
-  Heart, ShieldCheck, Mail, Lock, Eye, EyeOff, ArrowRight,
+  ShieldCheck, Mail, Lock, Eye, EyeOff, ArrowRight,
   ShieldPlus, SlidersHorizontal, ChevronDown,
 } from "lucide-react";
+import Logo from "@/components/Logo";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
@@ -60,7 +61,7 @@ export default function Login() {
       <header className="flex items-center justify-between border-b border-pink-100 bg-white px-5 py-3">
         <div className="flex items-center gap-3">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-pink-100 text-pink-600">
-            <Heart size={22} />
+            <Logo size={28} />
           </div>
           <span className="text-lg font-bold">RoseCheck</span>
         </div>

@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Heart, Lock, Leaf, ShieldPlus, Info, ArrowRight, ShieldCheck } from "lucide-react";
+import { Lock, Leaf, ShieldPlus, Info, ArrowRight, ShieldCheck } from "lucide-react";
+import Logo from "@/components/Logo";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
@@ -27,7 +28,7 @@ export default function Welcome() {
       <header className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-pink-100 text-pink-600">
-            <Heart size={22} fill="currentColor" />
+            <Logo size={28} />
           </div>
           <span className="text-lg font-bold">RoseCheck</span>
         </div>
