@@ -9,8 +9,8 @@ import { Button } from "@/components/ui/button";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { api } from "@/lib/api";
 
-const ages = ["age1", "age2", "age3"];
-const ageBands = ["45_49", "50_54", "55plus"];
+const ages = ["age0", "age1", "age2", "age3"];
+const ageBands = ["lt45", "45_49", "50_54", "55plus"];
 
 export default function Auth() {
   const { t, i18n } = useTranslation();
@@ -22,7 +22,7 @@ export default function Auth() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPw, setShowPw] = useState(false);
-  const [age, setAge] = useState(1);
+  const [age, setAge] = useState(2); // 50-54 ans par défaut, comme avant
   const [sent, setSent] = useState(false);
   const [seconds, setSeconds] = useState(0);
   const [error, setError] = useState("");
@@ -162,7 +162,7 @@ export default function Auth() {
           <span className="font-medium text-gray-700">{t("auth.age")}</span>
           <span className="text-xs font-semibold text-pink-600">{t("auth.protocol")}</span>
         </div>
-        <div className="mt-2 grid grid-cols-3 gap-2">
+        <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
           {ages.map((k, i) => (
             <button
               key={k}
