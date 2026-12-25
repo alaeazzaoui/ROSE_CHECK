@@ -11,6 +11,8 @@ import BottomNav from "@/components/BottomNav";
 import { api } from "@/lib/api";
 
 const steps = ["mirror", "standing", "lying", "review"] as const;
+// Illustrations animées (SVG) : une par étape, sans texte, donc valables dans les trois langues.
+const illustrations = ["1-miroir", "2-debout", "3-allongee", "4-bilan"];
 const signs = [
   { key: "lump", icon: CircleDot },
   { key: "skin", icon: Dot },
@@ -23,7 +25,6 @@ export default function Exam() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const [step, setStep] = useState(0);
-  const [sub, setSub] = useState(0);
   const [speaking, setSpeaking] = useState(false);
   const [flagged, setFlagged] = useState<string[]>([]);
   const [consent, setConsent] = useState(false);
@@ -32,7 +33,6 @@ export default function Exam() {
 
   const key = steps[step];
   const isReview = key === "review";
-  const subs = isReview ? [] : (t(`exam.${key}.subs`, { returnObjects: true }) as string[]);
   const isLogged = Boolean(localStorage.getItem("token") ?? sessionStorage.getItem("token"));
 
   const stopVoice = () => {
@@ -54,7 +54,6 @@ export default function Exam() {
   const go = (next: number) => {
     stopVoice();
     setStep(next);
-    setSub(0);
     setError("");
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -121,27 +120,12 @@ export default function Exam() {
 
           <div className="mt-4 flex h-56 items-center justify-center overflow-hidden rounded-2xl bg-white lg:h-80">
             <img
-              src={`/images/${step + 5}.png`}
-              alt={`Étape ${step + 1} de l'autopalpation`}
+              src={`/images/guide/${illustrations[step]}.svg`}
+              alt={t(`exam.${key}.title`)}
               className="h-full w-full object-contain"
             />
           </div>
 
-          {!isReview && (
-            <div className="mt-4 flex rounded-full bg-pink-50 p-1.5">
-              {subs.map((label, i) => (
-                <button
-                  key={label}
-                  onClick={() => setSub(i)}
-                  className={`flex-1 rounded-full px-2 py-3 text-sm leading-tight transition lg:text-xs ${
-                    sub === i ? "bg-white font-semibold text-pink-600 shadow" : "text-gray-600"
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-          )}
         </section>
 
         <div>
