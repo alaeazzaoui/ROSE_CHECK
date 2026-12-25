@@ -8,6 +8,7 @@ import {
 import { Button } from "@/components/ui/button";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import BottomNav from "@/components/BottomNav";
+import Signature from "@/components/Signature";
 import { api } from "@/lib/api";
 
 type Me = { email: string; first_name: string | null; language: string; age_band: string | null; avatar: string | null };
@@ -410,6 +411,7 @@ export default function Profile() {
         )}
       </section>
 
+      <Signature className="mt-6" />
       <BottomNav />
     </main>
   );

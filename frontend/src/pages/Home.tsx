@@ -8,6 +8,7 @@ import {
 import { Button } from "@/components/ui/button";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import BottomNav from "@/components/BottomNav";
+import Signature from "@/components/Signature";
 import { api } from "@/lib/api";
 import { formatDate, monthsSince, type RemindersOverview } from "@/lib/reminders";
 
@@ -254,6 +255,7 @@ export default function Home() {
       <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-gray-500">
         <ShieldCheck size={12} /> {t("home.footer")}
       </p>
+      <Signature className="mt-2" />
 
       <BottomNav />
     </main>

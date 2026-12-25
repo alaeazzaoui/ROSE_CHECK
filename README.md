@@ -2,7 +2,9 @@
 
 Application web de sensibilisation au cancer du sein pour les femmes au Maroc, en **français, arabe et anglais**.
 
-RoseCheck guide pas à pas l'auto-palpation, rappelle le rituel mensuel et les rendez-vous, oriente vers les centres de dépistage et répond aux questions grâce à un assistant qui s'appuie **uniquement sur des documents médicaux validés** (RAG).
+RoseCheck guide pas à pas l'auto-palpation, rappelle le contrôle mensuel et les rendez-vous, oriente vers les centres de dépistage et répond aux questions grâce à un assistant qui s'appuie **uniquement sur des documents médicaux validés** (RAG).
+
+Réalisée par **Alae Azzaoui** (EMSI Rabat), pour son père, Brahim Azzaoui.
 
 **Essayer RoseCheck en ligne : https://rose-check-o56p.vercel.app**. Pour tester, créez un compte : un e-mail de validation vous est envoyé. Un problème ? Utilisez « Signaler un problème » dans l'application.
 

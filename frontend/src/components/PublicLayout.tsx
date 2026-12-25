@@ -2,6 +2,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Heart, ShieldCheck } from "lucide-react";
 import { ReportProblemLink } from "@/components/ReportProblem";
+import Signature from "@/components/Signature";
 
 // Image du panneau de gauche (ordinateur) selon la page ; reprend l'image qu'affiche la page sur mobile.
 const heroes: Record<string, string> = {
@@ -57,6 +58,7 @@ export default function PublicLayout() {
             className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs text-gray-500 hover:bg-pink-50 hover:text-pink-700"
           />
         </div>
+        <Signature className="pb-6" />
       </div>
     </div>
   );
