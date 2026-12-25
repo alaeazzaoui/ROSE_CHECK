@@ -9,9 +9,10 @@ import { Button } from "@/components/ui/button";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import BottomNav from "@/components/BottomNav";
 import Signature from "@/components/Signature";
+import AdminUsers from "@/components/AdminUsers";
 import { api } from "@/lib/api";
 
-type Me = { email: string; first_name: string | null; language: string; age_band: string | null; avatar: string | null };
+type Me = { email: string; first_name: string | null; language: string; age_band: string | null; avatar: string | null; is_admin?: boolean };
 type Exam = { id: string; exam_date: string; has_change: boolean };
 type Message = { ok: boolean; text: string } | null;
 
@@ -340,6 +341,8 @@ export default function Profile() {
       </button>
 
       <ReportProblemLink className="mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-2xl text-sm font-medium text-gray-600 hover:bg-pink-50 hover:text-pink-700" />
+
+      {me?.is_admin && <AdminUsers />}
 
       <section className="mt-5 rounded-3xl border border-pink-100 bg-white p-5 shadow-md shadow-pink-100">
         <h2 className="flex items-center gap-2 font-bold">

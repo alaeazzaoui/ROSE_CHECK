@@ -35,3 +35,6 @@ CORS_ORIGINS = [
 # Adresse(s) de l'équipe prévenue(s) par e-mail à chaque signalement (séparées par des virgules).
 # Vide : pas de notification, les signalements se lisent avec list_reports.py.
 REPORTS_EMAILS = [e.strip() for e in (os.getenv("REPORTS_EMAIL") or "").split(",") if e.strip()]
+# Compte(s) administrateur (e-mails séparés par des virgules) : voient la liste des inscrites
+# dans leur profil. Défini seulement dans les variables d'environnement, jamais dans le code.
+ADMIN_EMAILS = [e.strip().lower() for e in (os.getenv("ADMIN_EMAILS") or "").split(",") if e.strip()]

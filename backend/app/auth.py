@@ -291,7 +291,14 @@ def me(user_id: str = Depends(current_user_id), db=Depends(get_db)):
         "language": user["language"],
         "age_band": user["age_band"],
         "avatar": user["avatar"],
+        "is_admin": _is_admin(db, user_id),
     }
+
+
+def _is_admin(db, user_id: str) -> bool:
+    from app.admin import is_admin  # import ici : app.admin importe déjà app.auth
+
+    return is_admin(db, user_id)
 
 
 @router.post("/me")

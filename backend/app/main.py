@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.admin import router as admin_router
 from app.auth import router as auth_router
 from app.centres import router as centres_router
 from app.chat import router as chat_router
@@ -37,6 +38,7 @@ app.add_middleware(
 )
 
 app.include_router(auth_router)
+app.include_router(admin_router)
 app.include_router(centres_router)
 app.include_router(chat_router)
 app.include_router(chat_meta_router)
