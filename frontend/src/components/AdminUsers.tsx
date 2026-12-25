@@ -15,7 +15,7 @@ type AdminUser = {
 };
 type AdminList = { total: number; verified: number; users: AdminUser[] };
 
-const AGES: Record<string, string> = { lt45: "< 45", "45_49": "45-49", "50_54": "50-54", "55plus": "55 +" };
+const AGES: Record<string, string> = { lt45: "18-44", "45_49": "45-49", "50_54": "50-54", "55plus": "55 +" };
 const date = (d: string | null) =>
   d ? new Date(d).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" }) : "-";
 

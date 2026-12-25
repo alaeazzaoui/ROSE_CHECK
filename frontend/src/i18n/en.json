@@ -136,7 +136,7 @@
     "save": "Save",
     "infoSaved": "Information saved",
     "ages": {
-      "lt45": "Under 45",
+      "lt45": "18-44",
       "45_49": "45 - 49 years",
       "50_54": "50 - 54 years",
       "55plus": "55 and over"

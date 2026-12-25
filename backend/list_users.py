@@ -30,7 +30,7 @@ load_dotenv(env_file, override=True)
 
 from app.security import decrypt  # noqa: E402
 
-AGES = {"lt45": "< 45 ans", "45_49": "45-49", "50_54": "50-54", "55plus": "55 +"}
+AGES = {"lt45": "18-44", "45_49": "45-49", "50_54": "50-54", "55plus": "55 +"}
 
 
 def fmt(d):

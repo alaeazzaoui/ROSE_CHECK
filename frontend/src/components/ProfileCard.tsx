@@ -8,7 +8,7 @@ type Me = { email: string; language: string; age_band: string | null };
 type Exam = { id: string; exam_date: string; has_change: boolean };
 
 const ageLabels: Record<string, string> = {
-  lt45: "Moins de 45 ans",
+  lt45: "18-44 ans",
   "45_49": "45 - 49 ans",
   "50_54": "50 - 54 ans",
   "55plus": "55 ans et +",
